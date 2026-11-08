@@ -1402,11 +1402,11 @@
             <Setting id="PriExSpi" value="Level15"/>
             <Setting id="SSL2Pol" value="ActiveLow"/>
             <Setting id="DataFx" value="DataIsr"/>
-            <Setting id="SLNdelay" value="1RSPCK"/>
-            <Setting id="Bitrate" value="1000"/>
-            <Setting id="NAdelay" value="1RSPCK2PCLK"/>
+            <Setting id="SLNdelay" value="2RSPCK"/>
+            <Setting id="Bitrate" value="25000"/>
+            <Setting id="NAdelay" value="4RSPCK2PCLK"/>
             <Setting id="PriRx" value="Level8"/>
-            <Setting id="CKdelay" value="1RSPCK"/>
+            <Setting id="CKdelay" value="3RSPCK"/>
             <Setting id="PriTx" value="Level8"/>
             <Setting id="MosiIdle" value="Idle1"/>
             <Setting id="CbRx" value="Enable"/>
@@ -1415,13 +1415,13 @@
             <Setting id="BufWid" value="Word"/>
             <Segment id="RSPI_CMD0">
                 <Setting id="Format" value="MSB"/>
-                <Setting id="CPol" value="CPolLow"/>
-                <Setting id="ClkDelay" value="1RSPCK"/>
-                <Setting id="DataLen" value="8bit"/>
+                <Setting id="CPol" value="CPolHigh"/>
+                <Setting id="ClkDelay" value="SPCKD"/>
+                <Setting id="DataLen" value="16bit"/>
                 <Setting id="CPha" value="Even"/>
-                <Setting id="BRDiv" value="Div8"/>
-                <Setting id="NextDelay" value="1RSPCK2PCLK"/>
-                <Setting id="NegateDelay" value="1RSPCK"/>
+                <Setting id="BRDiv" value="Div1"/>
+                <Setting id="NextDelay" value="SPND"/>
+                <Setting id="NegateDelay" value="SSLND"/>
                 <Setting id="SLAssert" value="SSL0"/>
                 <Setting id="SLNegate" value="SLNegate"/>
             </Segment>
@@ -1498,7 +1498,7 @@
             <Setting id="CMPBChk" value="Unuse"/>
             <Setting id="ANx07" value="Unuse"/>
             <Setting id="AmpInput" value="pseudo"/>
-            <Setting id="Valuecount" value="2times"/>
+            <Setting id="Valuecount" value="1time"/>
             <Setting id="StartTrigger" value="Software"/>
             <Setting id="AmpPath2" value="Px-Px"/>
             <Setting id="AmpPath1" value="Px-Px"/>
@@ -1513,7 +1513,7 @@
             <Setting id="S12ADIchk" value="Unuse"/>
             <Setting id="DDperiod" value="15ADCLK"/>
             <Setting id="CMPBLevel" value="Ref0Larger"/>
-            <Setting id="Countmode" value="Average"/>
+            <Setting id="Countmode" value="Addition"/>
             <Setting id="ANx01_CMPA" value="Unuse"/>
             <Setting id="ANx00_CMPALEVEL" value="Ref0Larger"/>
             <Setting id="ANx07_CMPA" value="Unuse"/>
@@ -1558,13 +1558,13 @@
             <Setting id="ANx00DSHchk" value="Use"/>
         </Segment>
         <Segment component="com.renesas.smc.tools.swcomponent.codegenerator.singlescanmode" id="Config_S12AD1" source="com.renesas.smc.tools.swcomponent.codegenerator.source">
-            <Setting id="AmpPath0" value="ANx-Px"/>
+            <Setting id="AmpPath0" value="Px-Px"/>
             <Setting id="SDFmode" value="Unused"/>
             <Setting id="SDFVolt" value="0V"/>
             <Setting id="CMPBChk" value="Unuse"/>
             <Setting id="ANx07" value="Unuse"/>
             <Setting id="AmpInput" value="pseudo"/>
-            <Setting id="Valuecount" value="2times"/>
+            <Setting id="Valuecount" value="1time"/>
             <Setting id="StartTrigger" value="Software"/>
             <Setting id="AmpPath2" value="Px-Px"/>
             <Setting id="AmpPath1" value="Px-Px"/>
@@ -1579,7 +1579,7 @@
             <Setting id="S12ADIchk" value="Unuse"/>
             <Setting id="DDperiod" value="15ADCLK"/>
             <Setting id="CMPBLevel" value="Ref0Larger"/>
-            <Setting id="Countmode" value="Average"/>
+            <Setting id="Countmode" value="Addition"/>
             <Setting id="ANx01_CMPA" value="Unuse"/>
             <Setting id="ANx00_CMPALEVEL" value="Ref0Larger"/>
             <Setting id="ANx07_CMPA" value="Unuse"/>

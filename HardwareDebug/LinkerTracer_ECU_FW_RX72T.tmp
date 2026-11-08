@@ -67,6 +67,7 @@
 -input=".\src/smc_gen/r_bsp/mcu/rx72t\mcu_mapped_interrupts.obj"
 -input=".\src/smc_gen/r_bsp/mcu/rx72t\vecttbl.obj"
 -input=".\src/smc_gen/r_pincfg\Pin.obj"
+-input=".\src/user\User_DRV8320H.obj"
 -input=".\src/user\User_MA730.obj"
 -input=".\src/user\User_MotorCtrl.obj"
 -input=".\src/user\User_RTT.obj"

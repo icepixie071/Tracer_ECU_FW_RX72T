@@ -37,6 +37,8 @@
 #include "Config_CMT0.h"
 #include "Config_SCI6.h"
 
+#include "User_DRV8320H.h"
+
 void main(void);
 
 void main(void)
@@ -64,7 +66,7 @@ void main(void)
     R_Config_SCI6_Create();
 
     // Enable all gate drivers
-    PORTB.PODR.BIT.B2 = 1;
+    User_DisableGateDrive();
 
     // Start peripherals
     R_Config_ICU_IRQ5_Start();

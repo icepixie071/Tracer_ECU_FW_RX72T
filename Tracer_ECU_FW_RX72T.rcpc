@@ -7,6 +7,8 @@
   </Placeholders>
   <Project Name="Tracer_ECU_FW_RX72T" Type="Application">
     <Files>
+      <Path>~$各種記録.xlsx</Path>
+      <Path>各種記録.xlsx</Path>
       <Category Name="src">
         <Path>src\Tracer_ECU_FW_RX72T.c</Path>
         <Category Name="smc_gen">
@@ -222,6 +224,8 @@
           </Category>
         </Category>
         <Category Name="user">
+          <Path>src\user\User_DRV8320H.c</Path>
+          <Path>src\user\User_DRV8320H.h</Path>
           <Path>src\user\User_MA730.c</Path>
           <Path>src\user\User_MA730.h</Path>
           <Path>src\user\User_MotorCtrl.c</Path>
@@ -238,6 +242,7 @@
         <CompileOptions>
           <Option>-isa=rxv3</Option>
           <Option>-fpu</Option>
+          <Option>-include="${ProjDirPath}\src\user"</Option>
           <Option>-include="${ProjDirPath}\src\smc_gen\general"</Option>
           <Option>-include="${ProjDirPath}\src\smc_gen\r_pincfg"</Option>
           <Option>-include="${ProjDirPath}\src\smc_gen\r_bsp"</Option>
@@ -410,12 +415,14 @@
           <Path>HardwareDebug\mcu_mapped_interrupts.obj</Path>
           <Path>HardwareDebug\vecttbl.obj</Path>
           <Path>HardwareDebug\Pin.obj</Path>
+          <Path>HardwareDebug\User_DRV8320H.obj</Path>
           <Path>HardwareDebug\User_MA730.obj</Path>
           <Path>HardwareDebug\User_MotorCtrl.obj</Path>
           <Path>HardwareDebug\User_RTT.obj</Path>
           <Path>HardwareDebug\Tracer_ECU_FW_RX72T.lib</Path>
         </LinkOrder>
         <CommonOptions>
+          <IncludePathForC>"${ProjDirPath}\src\user"</IncludePathForC>
           <IncludePathForC>"${ProjDirPath}\src\smc_gen\general"</IncludePathForC>
           <IncludePathForC>"${ProjDirPath}\src\smc_gen\r_pincfg"</IncludePathForC>
           <IncludePathForC>"${ProjDirPath}\src\smc_gen\r_bsp"</IncludePathForC>

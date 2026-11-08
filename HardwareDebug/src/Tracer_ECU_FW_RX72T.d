@@ -129,3 +129,5 @@ src/Tracer_ECU_FW_RX72T.obj src/Tracer_ECU_FW_RX72T.d: C:\Program\ Files\ (x86)\
 C:\Program\ Files\ (x86)\Renesas\RX\3_8_0\/include/stdint.h:
 src/Tracer_ECU_FW_RX72T.obj src/Tracer_ECU_FW_RX72T.d: C:\Users\sekiy\Documents\WorkSpace\e2studio_projects\Tracer_ECU_FW_RX72T\src\smc_gen\general\r_cg_userdefine.h
 C:\Users\sekiy\Documents\WorkSpace\e2studio_projects\Tracer_ECU_FW_RX72T\src\smc_gen\general\r_cg_userdefine.h:
+src/Tracer_ECU_FW_RX72T.obj src/Tracer_ECU_FW_RX72T.d: C:\Users\sekiy\Documents\WorkSpace\e2studio_projects\Tracer_ECU_FW_RX72T\src\user\User_DRV8320H.h
+C:\Users\sekiy\Documents\WorkSpace\e2studio_projects\Tracer_ECU_FW_RX72T\src\user\User_DRV8320H.h:

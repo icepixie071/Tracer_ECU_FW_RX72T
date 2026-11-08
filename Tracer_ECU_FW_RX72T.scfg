@@ -8870,7 +8870,7 @@
         <configuration apiMode="FULL_API" id="4b88ac24-7113-4cd1-a804-dcccbbb5847f" inuse="true" name="Config_RSPI0">
             <allocatable id="RSPI0">
                 <allocatable id="RSPI_CMD0">
-                    <option enabled="true" id="DataLen" selection="8bit">
+                    <option enabled="true" id="DataLen" selection="16bit">
                         <item id="8bit" input="" vlaue="0"/>
                         <item id="9bit" input="" vlaue="0"/>
                         <item id="10bit" input="" vlaue="0"/>
@@ -8892,11 +8892,11 @@
                         <item id="Odd" input="" vlaue="0"/>
                         <item id="Even" input="" vlaue="0"/>
                     </option>
-                    <option enabled="true" id="CPol" selection="CPolLow">
+                    <option enabled="true" id="CPol" selection="CPolHigh">
                         <item id="CPolLow" input="" vlaue="0"/>
                         <item id="CPolHigh" input="" vlaue="0"/>
                     </option>
-                    <option enabled="true" id="BRDiv" selection="Div8">
+                    <option enabled="true" id="BRDiv" selection="Div1">
                         <item id="Div1" input="" vlaue="0"/>
                         <item id="Div2" input="" vlaue="0"/>
                         <item id="Div4" input="" vlaue="0"/>
@@ -8912,15 +8912,15 @@
                         <item id="SLNegate" input="" vlaue="0"/>
                         <item id="SLKeep" input="" vlaue="0"/>
                     </option>
-                    <option enabled="true" id="ClkDelay" selection="1RSPCK">
+                    <option enabled="true" id="ClkDelay" selection="SPCKD">
                         <item id="1RSPCK" input="" vlaue="0"/>
                         <item id="SPCKD" input="" vlaue="0"/>
                     </option>
-                    <option enabled="true" id="NegateDelay" selection="1RSPCK">
+                    <option enabled="true" id="NegateDelay" selection="SSLND">
                         <item id="1RSPCK" input="" vlaue="0"/>
                         <item id="SSLND" input="" vlaue="0"/>
                     </option>
-                    <option enabled="true" id="NextDelay" selection="1RSPCK2PCLK">
+                    <option enabled="true" id="NextDelay" selection="SPND">
                         <item id="1RSPCK2PCLK" input="" vlaue="0"/>
                         <item id="SPND" input="" vlaue="0"/>
                     </option>
@@ -8941,9 +8941,9 @@
                     <item id="ParityOdd" input="" vlaue="0"/>
                 </option>
                 <option enabled="true" id="Bitrate" selection="Bitrate">
-                    <item id="Bitrate" input="1000" vlaue="49"/>
+                    <item id="Bitrate" input="25000" vlaue="1"/>
                 </option>
-                <option enabled="true" id="CKdelay" selection="1RSPCK">
+                <option enabled="true" id="CKdelay" selection="3RSPCK">
                     <item id="1RSPCK" input="" vlaue="0"/>
                     <item id="2RSPCK" input="" vlaue="0"/>
                     <item id="3RSPCK" input="" vlaue="0"/>
@@ -8953,7 +8953,7 @@
                     <item id="7RSPCK" input="" vlaue="0"/>
                     <item id="8RSPCK" input="" vlaue="0"/>
                 </option>
-                <option enabled="true" id="SLNdelay" selection="1RSPCK">
+                <option enabled="true" id="SLNdelay" selection="2RSPCK">
                     <item id="1RSPCK" input="" vlaue="0"/>
                     <item id="2RSPCK" input="" vlaue="0"/>
                     <item id="3RSPCK" input="" vlaue="0"/>
@@ -8963,7 +8963,7 @@
                     <item id="7RSPCK" input="" vlaue="0"/>
                     <item id="8RSPCK" input="" vlaue="0"/>
                 </option>
-                <option enabled="true" id="NAdelay" selection="1RSPCK2PCLK">
+                <option enabled="true" id="NAdelay" selection="4RSPCK2PCLK">
                     <item id="1RSPCK2PCLK" input="" vlaue="0"/>
                     <item id="2RSPCK2PCLK" input="" vlaue="0"/>
                     <item id="3RSPCK2PCLK" input="" vlaue="0"/>
@@ -11979,11 +11979,11 @@
                     <item id="DisAutoclean" input="" vlaue="0"/>
                     <item id="EnAutoclean" input="" vlaue="0"/>
                 </option>
-                <option enabled="true" id="Countmode" selection="Average">
+                <option enabled="true" id="Countmode" selection="Addition">
                     <item id="Addition" input="" vlaue="0"/>
                     <item id="Average" input="" vlaue="0"/>
                 </option>
-                <option enabled="true" id="Valuecount" selection="2times">
+                <option enabled="true" id="Valuecount" selection="1time">
                     <item id="1time" input="" vlaue="0"/>
                     <item id="2times" input="" vlaue="0"/>
                     <item id="3times" input="" vlaue="0"/>
@@ -12300,7 +12300,7 @@
                     <item id="single" input="" vlaue="0"/>
                     <item id="pseudo" input="" vlaue="0"/>
                 </option>
-                <option enabled="true" id="AmpPath0" selection="ANx-Px">
+                <option enabled="true" id="AmpPath0" selection="Px-Px">
                     <item id="Dis" input="" vlaue="0"/>
                     <item id="ANx--" input="" vlaue="0"/>
                     <item id="-ANx-" input="" vlaue="0"/>
@@ -12395,11 +12395,11 @@
                     <item id="DisAutoclean" input="" vlaue="0"/>
                     <item id="EnAutoclean" input="" vlaue="0"/>
                 </option>
-                <option enabled="true" id="Countmode" selection="Average">
+                <option enabled="true" id="Countmode" selection="Addition">
                     <item id="Addition" input="" vlaue="0"/>
                     <item id="Average" input="" vlaue="0"/>
                 </option>
-                <option enabled="true" id="Valuecount" selection="2times">
+                <option enabled="true" id="Valuecount" selection="1time">
                     <item id="1time" input="" vlaue="0"/>
                     <item id="2times" input="" vlaue="0"/>
                     <item id="3times" input="" vlaue="0"/>

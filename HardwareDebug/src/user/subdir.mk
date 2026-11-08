@@ -4,16 +4,19 @@
 
 # Add inputs and outputs from these tool invocations to the build variables
 C_SRCS += \
+../src/user/User_DRV8320H.c \
 ../src/user/User_MA730.c \
 ../src/user/User_MotorCtrl.c \
 ../src/user/User_RTT.c 
 
 COMPILER_OBJS += \
+src/user/User_DRV8320H.obj \
 src/user/User_MA730.obj \
 src/user/User_MotorCtrl.obj \
 src/user/User_RTT.obj 
 
 C_DEPS += \
+src/user/User_DRV8320H.d \
 src/user/User_MA730.d \
 src/user/User_MotorCtrl.d \
 src/user/User_RTT.d 

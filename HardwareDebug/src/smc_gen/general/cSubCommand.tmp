@@ -1,6 +1,7 @@
 -isa=rxv3
 -fpu
 -MAKEUD="C:\Users\sekiy\Documents\WorkSpace\e2studio_projects\Tracer_ECU_FW_RX72T\HardwareDebug\src\smc_gen\general"
+-include="C:\Users\sekiy\Documents\WorkSpace\e2studio_projects\Tracer_ECU_FW_RX72T\src\user"
 -include="C:\Program Files (x86)\Renesas\RX\3_8_0\/include"
 -include="C:\Users\sekiy\Documents\WorkSpace\e2studio_projects\Tracer_ECU_FW_RX72T\src\smc_gen\general"
 -include="C:\Users\sekiy\Documents\WorkSpace\e2studio_projects\Tracer_ECU_FW_RX72T\src\smc_gen\r_pincfg"

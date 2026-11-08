@@ -65,5 +65,7 @@ src/smc_gen/Config_MTU3_MTU4/Config_MTU3_MTU4_user.obj src/smc_gen/Config_MTU3_M
 ../src/smc_gen/Config_MTU3_MTU4/Config_MTU3_MTU4.h:
 src/smc_gen/Config_MTU3_MTU4/Config_MTU3_MTU4_user.obj src/smc_gen/Config_MTU3_MTU4/Config_MTU3_MTU4_user.d: C:\Users\sekiy\Documents\WorkSpace\e2studio_projects\Tracer_ECU_FW_RX72T\src\smc_gen\general\r_cg_mtu3.h
 C:\Users\sekiy\Documents\WorkSpace\e2studio_projects\Tracer_ECU_FW_RX72T\src\smc_gen\general\r_cg_mtu3.h:
+src/smc_gen/Config_MTU3_MTU4/Config_MTU3_MTU4_user.obj src/smc_gen/Config_MTU3_MTU4/Config_MTU3_MTU4_user.d: C:\Users\sekiy\Documents\WorkSpace\e2studio_projects\Tracer_ECU_FW_RX72T\src\user\User_MotorCtrl.h
+C:\Users\sekiy\Documents\WorkSpace\e2studio_projects\Tracer_ECU_FW_RX72T\src\user\User_MotorCtrl.h:
 src/smc_gen/Config_MTU3_MTU4/Config_MTU3_MTU4_user.obj src/smc_gen/Config_MTU3_MTU4/Config_MTU3_MTU4_user.d: C:\Users\sekiy\Documents\WorkSpace\e2studio_projects\Tracer_ECU_FW_RX72T\src\smc_gen\general\r_cg_userdefine.h
 C:\Users\sekiy\Documents\WorkSpace\e2studio_projects\Tracer_ECU_FW_RX72T\src\smc_gen\general\r_cg_userdefine.h:
