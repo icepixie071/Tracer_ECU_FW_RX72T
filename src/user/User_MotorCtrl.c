@@ -1,9 +1,7 @@
 /***********************************************************************************************************************
 * File Name    : User_MotorCtrl.c
-* Version      : 0.0.1
 * Device(s)    : R5F572TFAxFP
 * Description  : 
-* Creation Date: 2025-12-07
 ***********************************************************************************************************************/
 
 /***********************************************************************************************************************
@@ -31,14 +29,20 @@ drv_status_t e_drv_status = DRV_STS_INV_OFF_CURR_CALIB;
 uint16_t an000	= 0;
 uint16_t an001 	= 0; 
 uint16_t an002 	= 0; 
+uint16_t an100  = 0;
+uint16_t an101  = 0;
+uint16_t an102  = 0;
+
+uint16_t an000_offset = 0;
+uint16_t an001_offset = 0;
+uint16_t an002_offset = 0;
+uint16_t an100_offset = 0;
+uint16_t an101_offset = 0;
+uint16_t an102_offset = 0;
 
 float	iu = 0.0;
 float	iv = 0.0;
 float	iw = 0.0;
-
-float	iu_offset = 0.00;
-float   iv_offset = 0.00;
-float   iw_offset = 0.00;
 
 float   R1f = 0.307f;  				    // 巻線抵抗R1/相[Ω]
 float	Ldf = 0.000000f; 			    // d軸インダクタンス[H] 未測定
@@ -133,25 +137,53 @@ void User_Motor_Ctrl(void)
 }
 
 /***********************************************************************************************************************
-* Function Name: User_SetCurrentOffset
+* Function Name: User_SetADCAmpOffset
 * Description  :
 * Arguments    : None
-* Return Value : None
+* Return Value : bool
 ***********************************************************************************************************************/
 
-void User_SetCurrentOffset(void)
+bool User_SetADCAmpOffset(void)
 {
-    static float sum_cnt;
-    static float iv_sum_buff;
-    static float iw_sum_buff;
+    const uint8_t avg_shift_count = 8U;
 
+    static uint32_t sum_cnt = 0U;
+    static uint32_t sum_buff_an000 = 0U;
+    static uint32_t sum_buff_an001 = 0U;
+    static uint32_t sum_buff_an002 = 0U;
+    static uint32_t sum_buff_an100 = 0U;
+    static uint32_t sum_buff_an101 = 0U;
+    static uint32_t sum_buff_an102 = 0U;
+
+    /* 完了済み */
+    if (sum_cnt >= (1U << avg_shift_count))
+    {
+        return true;
+    }
+
+    sum_buff_an000 += an000;
+    sum_buff_an001 += an001;
+    sum_buff_an002 += an002;
+    sum_buff_an100 += an100;
+    sum_buff_an101 += an101;
+    sum_buff_an102 += an102;
     sum_cnt++;
 
-    iv_sum_buff += iv;
-    iw_sum_buff += iw;
+    /* 加算中 */
+    if (sum_cnt < (1U << avg_shift_count))
+    {
+        return false;
+    }
 
-    iv_offset = iv_sum_buff / sum_cnt;
-    iw_offset = iw_sum_buff / sum_cnt;
+    /* 256回目に一度だけ実行 */
+    an000_offset = (uint16_t)(sum_buff_an000 >> avg_shift_count);
+    an001_offset = (uint16_t)(sum_buff_an001 >> avg_shift_count);
+    an002_offset = (uint16_t)(sum_buff_an002 >> avg_shift_count);
+    an100_offset = (uint16_t)(sum_buff_an100 >> avg_shift_count);
+    an101_offset = (uint16_t)(sum_buff_an101 >> avg_shift_count);
+    an102_offset = (uint16_t)(sum_buff_an102 >> avg_shift_count);
+
+    return true;
 }
 
 /***********************************************************************************************************************
@@ -164,26 +196,39 @@ void User_SetCurrentOffset(void)
 void User_Motor_Ctrl_Current(void)
 {	
 	/* Start ADC */
-	S12AD.ADCSR.BIT.ADST = 1U;
+	S12AD.ADCSR.BIT.ADST    = 1U;
+    S12AD1.ADCSR.BIT.ADST   = 1U;
 	
 	/* Wait for ADC */
-	while (S12AD.ADCSR.BIT.ADST) { nop(); }
+	while ((S12AD.ADCSR.BIT.ADST || S12AD1.ADCSR.BIT.ADST)) { nop(); }
 	
 	/* Get ADC result */
 	an000 = S12AD.ADDR0;
 	an001 = S12AD.ADDR1;
+    an002 = S12AD.ADDR2;
+    an100 = S12AD1.ADDR0;
+    an101 = S12AD1.ADDR1;
+    an102 = S12AD1.ADDR2;
 	
-	/* Iuvw -> Iab */
-	iw = -((float)(an001 - 2048) * k_ad_2_curr) - iw_offset;
-	iv = -((float)(an000 - 2048) * k_ad_2_curr) - iv_offset;
-	iu = -iv - iw;
-	
-    /* Calibration current */
-    if (e_drv_status == DRV_STS_INV_OFF_CURR_CALIB)
+    /* 無電流状態でADCオフセットを校正 */
+    if (!User_SetADCAmpOffset())
     {
-        User_SetCurrentOffset();
+        return;  /* 校正中 */
     }
 
+    /* ADC値 → 相電流：スター中点方向を正とする */
+    iw = -(((float)an001 - (float)an001_offset) * 0.002116992929);
+    iv = -(((float)an000 - (float)an000_offset) * 0.002116992929);
+
+#if 1U
+    /* 中性線のない3相系：iu + iv + iw = 0 */
+    iu = -(((float)an102 - (float)an102_offset) * 0.002077046967);
+#else
+    /* 中性線のない3相系：iu + iv + iw = 0 */
+    iu = -iv - iw;
+#endif
+
+    /* Iuvw → Iαβ（電力不変形Clarke変換） */
 	ia0 = 0.8164965809280 * (iu - 0.5 * (iv + iw));			// Ia = sqrt(2/3) * {Iu - (Iv + Iw) / 2}
 	ib0 = 0.7071067811866 * (iv - iw);						// Ib = sqrt(1/2) * (Iv - Iw)
 	
