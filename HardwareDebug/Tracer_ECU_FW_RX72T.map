@@ -1,4 +1,4 @@
-Renesas Optimizing Linker (W3.08.00 )             09-Nov-2026 01:11:30
+Renesas Optimizing Linker (W3.08.00 )             11-Nov-2026 02:20:42
 
 *** Options ***
 
@@ -109,7 +109,7 @@ R_2
 B
                                   000028bc  0000302b       770   4
 R
-                                  0000302c  000033cf       3a4   4
+                                  0000302c  000033d3       3a8   4
 $ADDR_C_120040
                                   00120040  00120043         4   1
 $ADDR_C_120048
@@ -133,21 +133,21 @@ C$BSEC
 C$VECT
                                   fff8046c  fff8086b       400   4
 D
-                                  fff8086c  fff80c0f       3a4   4
+                                  fff8086c  fff80c13       3a8   4
 D_1
-                                  fff80c10  fff80c61        52   1
+                                  fff80c14  fff80c65        52   1
 D_2
-                                  fff80c62  fff80c79        18   2
+                                  fff80c66  fff80c7d        18   2
 W
-                                  fff80c7c  fff80c7c         0   4
+                                  fff80c80  fff80c80         0   4
 W_1
-                                  fff80c7c  fff80c9a        1f   1
+                                  fff80c80  fff80c9e        1f   1
 W_2
-                                  fff80c9c  fff80c9c         0   2
+                                  fff80ca0  fff80ca0         0   2
 L
-                                  fff80c9c  fff80d3c        a1   4
+                                  fff80ca0  fff80d40        a1   4
 P
-                                  fff80d3d  fff85f58      521c   1
+                                  fff80d41  fff85fc4      5284   1
 EXCEPTVECT
                                   ffffff80  fffffffb        7c   4
 RESETVECT
@@ -333,7 +333,7 @@ FILE=.\src\smc_gen\r_bsp\mcu\all\sbrk.obj
   _sp_brk
                                   00003040         4   data ,l         * 
 FILE=.\src\user\User_MotorCtrl.obj
-                                  00003044  0000314b       108
+                                  00003044  0000314f       10c
   _e_drv_status
                                   00003044         4   data ,g         * 
   _iu
@@ -432,116 +432,118 @@ FILE=.\src\user\User_MotorCtrl.obj
                                   00003100         4   data ,g         * 
   _enc1_cnt
                                   00003104         4   data ,g         * 
-  _enc1_mech_ang
+  _enc1_mech_ang0
                                   00003108         4   data ,g         * 
-  _enc1_elec_ang0
+  _enc1_mech_ang1
                                   0000310c         4   data ,g         * 
-  _enc1_elec_ang1
+  _enc1_elec_ang0
                                   00003110         4   data ,g         * 
-  _enc1_elec_ang1_pre
+  _enc1_elec_ang1
                                   00003114         4   data ,g         * 
-  _enc1_elec_diff
+  _enc1_elec_ang1_pre
                                   00003118         4   data ,g         * 
-  _enc1_elec_ang_off
+  _enc1_elec_diff
                                   0000311c         4   data ,g         * 
-  _elec_ang_forced
+  _enc1_elec_ang_off
                                   00003120         4   data ,g         * 
-  _enc1_n_rpm
+  _elec_ang_forced
                                   00003124         4   data ,g         * 
-  _time_sts0
+  _enc1_n_rpm
                                   00003128         4   data ,g         * 
-  _time_sts1
+  _time_sts0
                                   0000312c         4   data ,g         * 
+  _time_sts1
+                                  00003130         4   data ,g         * 
   _sum_cnt$1
-                                  00003130         4   data ,l         * 
-  _sum_buff_an000$2
                                   00003134         4   data ,l         * 
-  _sum_buff_an001$3
+  _sum_buff_an000$2
                                   00003138         4   data ,l         * 
-  _sum_buff_an002$4
+  _sum_buff_an001$3
                                   0000313c         4   data ,l         * 
-  _sum_buff_an100$5
+  _sum_buff_an002$4
                                   00003140         4   data ,l         * 
-  _sum_buff_an101$6
+  _sum_buff_an100$5
                                   00003144         4   data ,l         * 
-  _sum_buff_an102$7
+  _sum_buff_an101$6
                                   00003148         4   data ,l         * 
-FILE=.\src\user\User_RTT.obj
-                                  0000314c  0000314f         4
-  _s_rtt_scope_dropped
+  _sum_buff_an102$7
                                   0000314c         4   data ,l         * 
+FILE=.\src\user\User_RTT.obj
+                                  00003150  00003153         4
+  _s_rtt_scope_dropped
+                                  00003150         4   data ,l         * 
 FILE=xfiles
-                                  00003150  00003227        d8
+                                  00003154  0000322b        d8
   __Stdin
-                                  00003150        48   data ,g         * 
+                                  00003154        48   data ,g         * 
   __Stdout
-                                  00003198        48   data ,g         * 
+                                  0000319c        48   data ,g         * 
   __Stderr
-                                  000031e0        48   data ,g         * 
+                                  000031e4        48   data ,g         * 
 FILE=sincosfsub
-                                  00003228  00003263        3c
+                                  0000322c  00003267        3c
   _sinf_coeff
-                                  00003228        10   data ,l         * 
+                                  0000322c        10   data ,l         * 
   _cosf_coeff
-                                  00003238        10   data ,l         * 
+                                  0000323c        10   data ,l         * 
   _pi4ptr_table
-                                  00003248         c   data ,l         * 
+                                  0000324c         c   data ,l         * 
   _sub_table
-                                  00003254        10   data ,l         * 
+                                  00003258        10   data ,l         * 
 FILE=xprintf
-                                  00003264  00003267         4
+                                  00003268  0000326b         4
   _stderr
-                                  00003264         4   data ,g         * 
-FILE=xctype
-                                  00003268  0000326f         8
-  __Ctype
                                   00003268         4   data ,g         * 
-  __Tls_setup__Ctype
+FILE=xctype
+                                  0000326c  00003273         8
+  __Ctype
                                   0000326c         4   data ,g         * 
+  __Tls_setup__Ctype
+                                  00003270         4   data ,g         * 
 FILE=malloc
-                                  00003270  00003277         8
+                                  00003274  0000327b         8
   __Aldata
-                                  00003270         8   data ,g         * 
+                                  00003274         8   data ,g         * 
 FILE=xstate
-                                  00003278  000032bf        48
+                                  0000327c  000032c3        48
   __Tls_setup__Mbcurmax
-                                  00003278         4   data ,g         * 
+                                  0000327c         4   data ,g         * 
   __Mbstate
-                                  0000327c        40   data ,g         * 
+                                  00003280        40   data ,g         * 
   __Tls_setup__Mbstate
-                                  000032bc         4   data ,g         * 
+                                  000032c0         4   data ,g         * 
 FILE=localeco
-                                  000032c0  00003313        54
+                                  000032c4  00003317        54
   __Locale
-                                  000032c0        50   data ,g         * 
+                                  000032c4        50   data ,g         * 
   __Tls_setup__Locale
-                                  00003310         4   data ,g         * 
+                                  00003314         4   data ,g         * 
 FILE=xwcstate
-                                  00003314  00003357        44
+                                  00003318  0000335b        44
   __Wcstate
-                                  00003314        40   data ,g         * 
+                                  00003318        40   data ,g         * 
   __Tls_setup__Wcstate
-                                  00003354         4   data ,g         * 
+                                  00003358         4   data ,g         * 
 FILE=xfvalues
-                                  00003358  000033cf        78
+                                  0000335c  000033d3        78
   __FDenorm
-                                  00003358        10   data ,g         * 
+                                  0000335c        10   data ,g         * 
   __FEps
-                                  00003368        10   data ,g         * 
+                                  0000336c        10   data ,g         * 
   __FHugeval
-                                  00003378        10   data ,g         * 
+                                  0000337c        10   data ,g         * 
   __FInf
-                                  00003388        10   data ,g         * 
+                                  0000338c        10   data ,g         * 
   __FNan
-                                  00003398        10   data ,g         * 
+                                  0000339c        10   data ,g         * 
   __FSnan
-                                  000033a8        10   data ,g         * 
+                                  000033ac        10   data ,g         * 
   __FRteps
-                                  000033b8        10   data ,g         * 
+                                  000033bc        10   data ,g         * 
   __FXbig
-                                  000033c8         4   data ,g         * 
-  __FZero
                                   000033cc         4   data ,g         * 
+  __FZero
+                                  000033d0         4   data ,g         * 
 
 SECTION=$ADDR_C_120040
 FILE=.\src\smc_gen\r_bsp\mcu\rx72t\vecttbl.obj
@@ -705,863 +707,867 @@ FILE=.\src\smc_gen\r_bsp\mcu\all\lowsrc.obj
 FILE=.\src\smc_gen\r_bsp\mcu\all\sbrk.obj
                                   fff80880  fff80883         4
 FILE=.\src\user\User_MotorCtrl.obj
-                                  fff80884  fff8098b       108
+                                  fff80884  fff8098f       10c
 FILE=.\src\user\User_RTT.obj
-                                  fff8098c  fff8098f         4
+                                  fff80990  fff80993         4
 FILE=xfiles
-                                  fff80990  fff80a67        d8
+                                  fff80994  fff80a6b        d8
 FILE=sincosfsub
-                                  fff80a68  fff80aa3        3c
+                                  fff80a6c  fff80aa7        3c
 FILE=xprintf
-                                  fff80aa4  fff80aa7         4
+                                  fff80aa8  fff80aab         4
 FILE=xctype
-                                  fff80aa8  fff80aaf         8
+                                  fff80aac  fff80ab3         8
 FILE=malloc
-                                  fff80ab0  fff80ab7         8
+                                  fff80ab4  fff80abb         8
 FILE=xstate
-                                  fff80ab8  fff80aff        48
+                                  fff80abc  fff80b03        48
 FILE=localeco
-                                  fff80b00  fff80b53        54
+                                  fff80b04  fff80b57        54
 FILE=xwcstate
-                                  fff80b54  fff80b97        44
+                                  fff80b58  fff80b9b        44
 FILE=xfvalues
-                                  fff80b98  fff80c0f        78
+                                  fff80b9c  fff80c13        78
 
 SECTION=D_1
 FILE=.\src\user\User_RTT.obj
-                                  fff80c10  fff80c10         1
+                                  fff80c14  fff80c14         1
 FILE=xfiles
-                                  fff80c11  fff80c60        50
+                                  fff80c15  fff80c64        50
 FILE=xstate
-                                  fff80c61  fff80c61         1
+                                  fff80c65  fff80c65         1
 
 SECTION=D_2
 FILE=.\src\user\User_MotorCtrl.obj
-                                  fff80c62  fff80c79        18
+                                  fff80c66  fff80c7d        18
 
 SECTION=W_1
 FILE=.\src\smc_gen\Config_S12AD2\Config_S12AD2.obj
-                                  fff80c7c  fff80c8a         f
+                                  fff80c80  fff80c8e         f
 FILE=.\src\smc_gen\r_bsp\mcu\all\r_bsp_cpu.obj
-                                  fff80c8b  fff80c9a        10
+                                  fff80c8f  fff80c9e        10
 
 SECTION=L
 FILE=.\src\smc_gen\r_bsp\mcu\all\dbsct.obj
-                                  fff80c9c  fff80c9f         4
+                                  fff80ca0  fff80ca3         4
   _deadSpace
-                                  fff80c9c         4   data ,g         * 
+                                  fff80ca0         4   data ,g         * 
 FILE=.\src\smc_gen\r_bsp\mcu\all\lowsrc.obj
-                                  fff80ca0  fff80ce1        42
+                                  fff80ca4  fff80ce5        42
 FILE=.\src\user\User_RTT.obj
-                                  fff80ce4  fff80cfe        1b
+                                  fff80ce8  fff80d02        1b
 FILE=xprintf
-                                  fff80d00  fff80d06         7
+                                  fff80d04  fff80d0a         7
 FILE=xldtob
-                                  fff80d08  fff80d29        22
+                                  fff80d0c  fff80d2d        22
 FILE=xgenld
-                                  fff80d2c  fff80d2d         2
+                                  fff80d30  fff80d31         2
 FILE=localeco
-                                  fff80d30  fff80d3c         d
+                                  fff80d34  fff80d40         d
 
 SECTION=P
 FILE=.\src\Tracer_ECU_FW_RX72T.obj
-                                  fff80d3d  fff80dae        72
+                                  fff80d41  fff80db6        76
   _main
-                                  fff80d3d        72   func ,g         * 
+                                  fff80d41        76   func ,g         * 
 FILE=.\src\smc_gen\Config_CMT0\Config_CMT0.obj
-                                  fff80daf  fff80e04        56
+                                  fff80db7  fff80e0c        56
   _R_Config_CMT0_Create
-                                  fff80daf        2d   func ,g         * 
+                                  fff80db7        2d   func ,g         * 
   _R_Config_CMT0_Start
-                                  fff80ddc        13   func ,g         * 
+                                  fff80de4        13   func ,g         * 
   _R_Config_CMT0_Stop
-                                  fff80def        16   func ,g         * 
+                                  fff80df7        16   func ,g         * 
 FILE=.\src\smc_gen\Config_CMT0\Config_CMT0_user.obj
-                                  fff80e05  fff80e07         3
+                                  fff80e0d  fff80e0f         3
   _R_Config_CMT0_Create_UserInit
-                                  fff80e05         1   func ,g         * 
+                                  fff80e0d         1   func ,g         * 
   _r_Config_CMT0_cmi0_interrupt
-                                  fff80e06         2   func ,l         * 
+                                  fff80e0e         2   func ,l         * 
 FILE=.\src\smc_gen\Config_GPT0\Config_GPT0.obj
-                                  fff80e08  fff80eac        a5
+                                  fff80e10  fff80eb4        a5
   _R_Config_GPT0_Create
-                                  fff80e08        a3   func ,g         * 
+                                  fff80e10        a3   func ,g         * 
   _R_Config_GPT0_Start
-                                  fff80eab         1   func ,g         * 
+                                  fff80eb3         1   func ,g         * 
   _R_Config_GPT0_Stop
-                                  fff80eac         1   func ,g         * 
+                                  fff80eb4         1   func ,g         * 
 FILE=.\src\smc_gen\Config_GPT0\Config_GPT0_user.obj
-                                  fff80ead  fff80ead         1
+                                  fff80eb5  fff80eb5         1
   _R_Config_GPT0_Create_UserInit
-                                  fff80ead         1   func ,g         * 
+                                  fff80eb5         1   func ,g         * 
 FILE=.\src\smc_gen\Config_GPT1\Config_GPT1.obj
-                                  fff80eae  fff80f58        ab
+                                  fff80eb6  fff80f60        ab
   _R_Config_GPT1_Create
-                                  fff80eae        a9   func ,g         * 
+                                  fff80eb6        a9   func ,g         * 
   _R_Config_GPT1_Start
-                                  fff80f57         1   func ,g         * 
+                                  fff80f5f         1   func ,g         * 
   _R_Config_GPT1_Stop
-                                  fff80f58         1   func ,g         * 
+                                  fff80f60         1   func ,g         * 
 FILE=.\src\smc_gen\Config_GPT1\Config_GPT1_user.obj
-                                  fff80f59  fff80f59         1
+                                  fff80f61  fff80f61         1
   _R_Config_GPT1_Create_UserInit
-                                  fff80f59         1   func ,g         * 
+                                  fff80f61         1   func ,g         * 
 FILE=.\src\smc_gen\Config_GPT2\Config_GPT2.obj
-                                  fff80f5a  fff80ffe        a5
+                                  fff80f62  fff81006        a5
   _R_Config_GPT2_Create
-                                  fff80f5a        a3   func ,g         * 
+                                  fff80f62        a3   func ,g         * 
   _R_Config_GPT2_Start
-                                  fff80ffd         1   func ,g         * 
+                                  fff81005         1   func ,g         * 
   _R_Config_GPT2_Stop
-                                  fff80ffe         1   func ,g         * 
+                                  fff81006         1   func ,g         * 
 FILE=.\src\smc_gen\Config_GPT2\Config_GPT2_user.obj
-                                  fff80fff  fff80fff         1
+                                  fff81007  fff81007         1
   _R_Config_GPT2_Create_UserInit
-                                  fff80fff         1   func ,g         * 
+                                  fff81007         1   func ,g         * 
 FILE=.\src\smc_gen\Config_GPT3\Config_GPT3.obj
-                                  fff81000  fff81093        94
+                                  fff81008  fff8109b        94
   _R_Config_GPT3_Create
-                                  fff81000        92   func ,g         * 
+                                  fff81008        92   func ,g         * 
   _R_Config_GPT3_Start
-                                  fff81092         1   func ,g         * 
+                                  fff8109a         1   func ,g         * 
   _R_Config_GPT3_Stop
-                                  fff81093         1   func ,g         * 
+                                  fff8109b         1   func ,g         * 
 FILE=.\src\smc_gen\Config_GPT3\Config_GPT3_user.obj
-                                  fff81094  fff81094         1
+                                  fff8109c  fff8109c         1
   _R_Config_GPT3_Create_UserInit
-                                  fff81094         1   func ,g         * 
+                                  fff8109c         1   func ,g         * 
 FILE=.\src\smc_gen\Config_ICU\Config_ICU.obj
-                                  fff81095  fff811f1       15d
+                                  fff8109d  fff811f9       15d
   _R_Config_ICU_Create
-                                  fff81095       11d   func ,g         * 
+                                  fff8109d       11d   func ,g         * 
   _R_Config_ICU_IRQ0_Start
-                                  fff811b2         8   func ,g         * 
-  _R_Config_ICU_IRQ0_Stop
                                   fff811ba         8   func ,g         * 
-  _R_Config_ICU_IRQ4_Start
+  _R_Config_ICU_IRQ0_Stop
                                   fff811c2         8   func ,g         * 
-  _R_Config_ICU_IRQ4_Stop
+  _R_Config_ICU_IRQ4_Start
                                   fff811ca         8   func ,g         * 
-  _R_Config_ICU_IRQ5_Start
+  _R_Config_ICU_IRQ4_Stop
                                   fff811d2         8   func ,g         * 
-  _R_Config_ICU_IRQ5_Stop
+  _R_Config_ICU_IRQ5_Start
                                   fff811da         8   func ,g         * 
-  _R_Config_ICU_IRQ15_Start
+  _R_Config_ICU_IRQ5_Stop
                                   fff811e2         8   func ,g         * 
-  _R_Config_ICU_IRQ15_Stop
+  _R_Config_ICU_IRQ15_Start
                                   fff811ea         8   func ,g         * 
+  _R_Config_ICU_IRQ15_Stop
+                                  fff811f2         8   func ,g         * 
 FILE=.\src\smc_gen\Config_ICU\Config_ICU_user.obj
-                                  fff811f2  fff811fa         9
+                                  fff811fa  fff81202         9
   _R_Config_ICU_Create_UserInit
-                                  fff811f2         1   func ,g         * 
+                                  fff811fa         1   func ,g         * 
   _r_Config_ICU_irq0_interrupt
-                                  fff811f3         2   func ,l         * 
+                                  fff811fb         2   func ,l         * 
   _r_Config_ICU_irq4_interrupt
-                                  fff811f5         2   func ,l         * 
+                                  fff811fd         2   func ,l         * 
   _r_Config_ICU_irq5_interrupt
-                                  fff811f7         2   func ,l         * 
+                                  fff811ff         2   func ,l         * 
   _r_Config_ICU_irq15_interrupt
-                                  fff811f9         2   func ,l         * 
+                                  fff81201         2   func ,l         * 
 FILE=.\src\smc_gen\Config_MTU0\Config_MTU0.obj
-                                  fff811fb  fff81276        7c
+                                  fff81203  fff8127e        7c
   _R_Config_MTU0_Create
-                                  fff811fb        6c   func ,g         * 
+                                  fff81203        6c   func ,g         * 
   _R_Config_MTU0_Start
-                                  fff81267         8   func ,g         * 
-  _R_Config_MTU0_Stop
                                   fff8126f         8   func ,g         * 
+  _R_Config_MTU0_Stop
+                                  fff81277         8   func ,g         * 
 FILE=.\src\smc_gen\Config_MTU0\Config_MTU0_user.obj
-                                  fff81277  fff81277         1
+                                  fff8127f  fff8127f         1
   _R_Config_MTU0_Create_UserInit
-                                  fff81277         1   func ,g         * 
+                                  fff8127f         1   func ,g         * 
 FILE=.\src\smc_gen\Config_MTU1\Config_MTU1.obj
-                                  fff81278  fff812f0        79
+                                  fff81280  fff812f8        79
   _R_Config_MTU1_Create
-                                  fff81278        69   func ,g         * 
+                                  fff81280        69   func ,g         * 
   _R_Config_MTU1_Start
-                                  fff812e1         8   func ,g         * 
-  _R_Config_MTU1_Stop
                                   fff812e9         8   func ,g         * 
+  _R_Config_MTU1_Stop
+                                  fff812f1         8   func ,g         * 
 FILE=.\src\smc_gen\Config_MTU1\Config_MTU1_user.obj
-                                  fff812f1  fff812f1         1
+                                  fff812f9  fff812f9         1
   _R_Config_MTU1_Create_UserInit
-                                  fff812f1         1   func ,g         * 
+                                  fff812f9         1   func ,g         * 
 FILE=.\src\smc_gen\Config_MTU2\Config_MTU2.obj
-                                  fff812f2  fff81367        76
+                                  fff812fa  fff8136f        76
   _R_Config_MTU2_Create
-                                  fff812f2        66   func ,g         * 
+                                  fff812fa        66   func ,g         * 
   _R_Config_MTU2_Start
-                                  fff81358         8   func ,g         * 
-  _R_Config_MTU2_Stop
                                   fff81360         8   func ,g         * 
+  _R_Config_MTU2_Stop
+                                  fff81368         8   func ,g         * 
 FILE=.\src\smc_gen\Config_MTU2\Config_MTU2_user.obj
-                                  fff81368  fff81368         1
+                                  fff81370  fff81370         1
   _R_Config_MTU2_Create_UserInit
-                                  fff81368         1   func ,g         * 
+                                  fff81370         1   func ,g         * 
 FILE=.\src\smc_gen\Config_MTU3_MTU4\Config_MTU3_MTU4.obj
-                                  fff81369  fff81476       10e
+                                  fff81371  fff8147e       10e
   _R_Config_MTU3_MTU4_Create
-                                  fff81369        e9   func ,g         * 
+                                  fff81371        e9   func ,g         * 
   _R_Config_MTU3_MTU4_Start
-                                  fff81452        14   func ,g         * 
+                                  fff8145a        14   func ,g         * 
   _R_Config_MTU3_MTU4_Stop
-                                  fff81466        11   func ,g         * 
+                                  fff8146e        11   func ,g         * 
 FILE=.\src\smc_gen\Config_MTU3_MTU4\Config_MTU3_MTU4_user.obj
-                                  fff81477  fff81487        11
+                                  fff8147f  fff8148f        11
   _R_Config_MTU3_MTU4_Create_UserInit
-                                  fff81477         1   func ,g         * 
+                                  fff8147f         1   func ,g         * 
   _r_Config_MTU3_MTU4_c4_tciv4_interrupt
-                                  fff81478        10   func ,l         * 
+                                  fff81480        10   func ,l         * 
 FILE=.\src\smc_gen\Config_MTU6_MTU7\Config_MTU6_MTU7.obj
-                                  fff81488  fff81572        eb
+                                  fff81490  fff8157a        eb
   _R_Config_MTU6_MTU7_Create
-                                  fff81488        d4   func ,g         * 
+                                  fff81490        d4   func ,g         * 
   _R_Config_MTU6_MTU7_Start
-                                  fff8155c         d   func ,g         * 
+                                  fff81564         d   func ,g         * 
   _R_Config_MTU6_MTU7_Stop
-                                  fff81569         a   func ,g         * 
+                                  fff81571         a   func ,g         * 
 FILE=.\src\smc_gen\Config_MTU6_MTU7\Config_MTU6_MTU7_user.obj
-                                  fff81573  fff81573         1
+                                  fff8157b  fff8157b         1
   _R_Config_MTU6_MTU7_Create_UserInit
-                                  fff81573         1   func ,g         * 
+                                  fff8157b         1   func ,g         * 
 FILE=.\src\smc_gen\Config_MTU9\Config_MTU9.obj
-                                  fff81574  fff815df        6c
+                                  fff8157c  fff815e7        6c
   _R_Config_MTU9_Create
-                                  fff81574        5c   func ,g         * 
+                                  fff8157c        5c   func ,g         * 
   _R_Config_MTU9_Start
-                                  fff815d0         8   func ,g         * 
-  _R_Config_MTU9_Stop
                                   fff815d8         8   func ,g         * 
+  _R_Config_MTU9_Stop
+                                  fff815e0         8   func ,g         * 
 FILE=.\src\smc_gen\Config_MTU9\Config_MTU9_user.obj
-                                  fff815e0  fff815e0         1
+                                  fff815e8  fff815e8         1
   _R_Config_MTU9_Create_UserInit
-                                  fff815e0         1   func ,g         * 
+                                  fff815e8         1   func ,g         * 
 FILE=.\src\smc_gen\Config_PORT\Config_PORT.obj
-                                  fff815e1  fff81662        82
+                                  fff815e9  fff8166a        82
   _R_Config_PORT_Create
-                                  fff815e1        82   func ,g         * 
+                                  fff815e9        82   func ,g         * 
 FILE=.\src\smc_gen\Config_PORT\Config_PORT_user.obj
-                                  fff81663  fff81663         1
+                                  fff8166b  fff8166b         1
   _R_Config_PORT_Create_UserInit
-                                  fff81663         1   func ,g         * 
+                                  fff8166b         1   func ,g         * 
 FILE=.\src\smc_gen\Config_RSPI0\Config_RSPI0.obj
-                                  fff81664  fff817fe       19b
+                                  fff8166c  fff81806       19b
   _R_Config_RSPI0_Create
-                                  fff81664       107   func ,g         * 
+                                  fff8166c       107   func ,g         * 
   _R_Config_RSPI0_Start
-                                  fff8176b        2f   func ,g         * 
+                                  fff81773        2f   func ,g         * 
   _R_Config_RSPI0_Stop
-                                  fff8179a        25   func ,g         * 
+                                  fff817a2        25   func ,g         * 
   _R_Config_RSPI0_Send_Receive
-                                  fff817bf        40   func ,g         * 
+                                  fff817c7        40   func ,g         * 
 FILE=.\src\smc_gen\Config_RSPI0\Config_RSPI0_user.obj
-                                  fff817ff  fff818c7        c9
+                                  fff81807  fff818cf        c9
   _R_Config_RSPI0_Create_UserInit
-                                  fff817ff         1   func ,g         * 
+                                  fff81807         1   func ,g         * 
   _r_Config_RSPI0_transmit_interrupt
-                                  fff81800        49   func ,l         * 
+                                  fff81808        49   func ,l         * 
   _r_Config_RSPI0_receive_interrupt
-                                  fff81849        56   func ,l         * 
+                                  fff81851        56   func ,l         * 
   _r_Config_RSPI0_error_interrupt
-                                  fff8189f        1c   func ,g         * 
+                                  fff818a7        1c   func ,g         * 
   _r_Config_RSPI0_idle_interrupt
-                                  fff818bb         a   func ,g         * 
+                                  fff818c3         a   func ,g         * 
   _r_Config_RSPI0_callback_transmitend
-                                  fff818c5         1   func ,l         * 
+                                  fff818cd         1   func ,l         * 
   _r_Config_RSPI0_callback_receiveend
-                                  fff818c6         1   func ,l         * 
+                                  fff818ce         1   func ,l         * 
   _r_Config_RSPI0_callback_error
-                                  fff818c7         1   func ,l         * 
+                                  fff818cf         1   func ,l         * 
 FILE=.\src\smc_gen\Config_S12AD0\Config_S12AD0.obj
-                                  fff818c8  fff81a97       1d0
+                                  fff818d0  fff81a9f       1d0
   _R_Config_S12AD0_Create
-                                  fff818c8       14e   func ,g         * 
+                                  fff818d0       14e   func ,g         * 
   _R_Config_S12AD0_Start
-                                  fff81a16         c   func ,g         * 
+                                  fff81a1e         c   func ,g         * 
   _R_Config_S12AD0_Stop
-                                  fff81a22         e   func ,g         * 
+                                  fff81a2a         e   func ,g         * 
   _R_Config_S12AD0_Get_ValueResult
-                                  fff81a30        68   func ,g         * 
+                                  fff81a38        68   func ,g         * 
 FILE=.\src\smc_gen\Config_S12AD0\Config_S12AD0_user.obj
-                                  fff81a98  fff81a98         1
+                                  fff81aa0  fff81aa0         1
   _R_Config_S12AD0_Create_UserInit
-                                  fff81a98         1   func ,g         * 
+                                  fff81aa0         1   func ,g         * 
 FILE=.\src\smc_gen\Config_S12AD1\Config_S12AD1.obj
-                                  fff81a99  fff81c68       1d0
+                                  fff81aa1  fff81c70       1d0
   _R_Config_S12AD1_Create
-                                  fff81a99       14e   func ,g         * 
+                                  fff81aa1       14e   func ,g         * 
   _R_Config_S12AD1_Start
-                                  fff81be7         c   func ,g         * 
+                                  fff81bef         c   func ,g         * 
   _R_Config_S12AD1_Stop
-                                  fff81bf3         e   func ,g         * 
+                                  fff81bfb         e   func ,g         * 
   _R_Config_S12AD1_Get_ValueResult
-                                  fff81c01        68   func ,g         * 
+                                  fff81c09        68   func ,g         * 
 FILE=.\src\smc_gen\Config_S12AD1\Config_S12AD1_user.obj
-                                  fff81c69  fff81c69         1
+                                  fff81c71  fff81c71         1
   _R_Config_S12AD1_Create_UserInit
-                                  fff81c69         1   func ,g         * 
+                                  fff81c71         1   func ,g         * 
 FILE=.\src\smc_gen\Config_S12AD2\Config_S12AD2.obj
-                                  fff81c6a  fff81e2d       1c4
+                                  fff81c72  fff81e35       1c4
   _R_Config_S12AD2_Create
-                                  fff81c6a       15b   func ,g         * 
+                                  fff81c72       15b   func ,g         * 
   _R_Config_S12AD2_Start
-                                  fff81dc5         c   func ,g         * 
+                                  fff81dcd         c   func ,g         * 
   _R_Config_S12AD2_Stop
-                                  fff81dd1         e   func ,g         * 
+                                  fff81dd9         e   func ,g         * 
   _R_Config_S12AD2_Get_ValueResult
-                                  fff81ddf        4f   func ,g         * 
+                                  fff81de7        4f   func ,g         * 
 FILE=.\src\smc_gen\Config_S12AD2\Config_S12AD2_user.obj
-                                  fff81e2e  fff81e2e         1
+                                  fff81e36  fff81e36         1
   _R_Config_S12AD2_Create_UserInit
-                                  fff81e2e         1   func ,g         * 
+                                  fff81e36         1   func ,g         * 
 FILE=.\src\smc_gen\Config_SCI11\Config_SCI11.obj
-                                  fff81e2f  fff81f6c       13e
+                                  fff81e37  fff81f74       13e
   _R_Config_SCI11_Create
-                                  fff81e2f        7b   func ,g         * 
+                                  fff81e37        7b   func ,g         * 
   _R_Config_SCI11_Start
-                                  fff81eaa        23   func ,g         * 
+                                  fff81eb2        23   func ,g         * 
   _R_Config_SCI11_Stop
-                                  fff81ecd        23   func ,g         * 
+                                  fff81ed5        23   func ,g         * 
   _R_Config_SCI11_IIC_StartCondition
-                                  fff81ef0         9   func ,g         * 
+                                  fff81ef8         9   func ,g         * 
   _R_Config_SCI11_IIC_StopCondition
-                                  fff81ef9         9   func ,g         * 
+                                  fff81f01         9   func ,g         * 
   _R_Config_SCI11_IIC_Master_Send
-                                  fff81f02        31   func ,g         * 
+                                  fff81f0a        31   func ,g         * 
   _R_Config_SCI11_IIC_Master_Receive
-                                  fff81f33        3a   func ,g         * 
+                                  fff81f3b        3a   func ,g         * 
 FILE=.\src\smc_gen\Config_SCI11\Config_SCI11_user.obj
-                                  fff81f6d  fff820b7       14b
+                                  fff81f75  fff820bf       14b
   _R_Config_SCI11_Create_UserInit
-                                  fff81f6d         1   func ,g         * 
+                                  fff81f75         1   func ,g         * 
   _r_Config_SCI11_transmit_interrupt
-                                  fff81f6e        37   func ,l         * 
+                                  fff81f76        37   func ,l         * 
   _r_Config_SCI11_transmitend_interrupt
-                                  fff81fa5        5d   func ,g         * 
+                                  fff81fad        5d   func ,g         * 
   _r_Config_SCI11_receive_interrupt
-                                  fff82002        b4   func ,l         * 
+                                  fff8200a        b4   func ,l         * 
   _r_Config_SCI11_callback_transmitend
-                                  fff820b6         1   func ,l         * 
+                                  fff820be         1   func ,l         * 
   _r_Config_SCI11_callback_receiveend
-                                  fff820b7         1   func ,l         * 
+                                  fff820bf         1   func ,l         * 
 FILE=.\src\smc_gen\Config_SCI12\Config_SCI12.obj
-                                  fff820b8  fff821b9       102
+                                  fff820c0  fff821c1       102
   _R_Config_SCI12_Create
-                                  fff820b8        69   func ,g         * 
+                                  fff820c0        69   func ,g         * 
   _R_Config_SCI12_Start
-                                  fff82121        27   func ,g         * 
+                                  fff82129        27   func ,g         * 
   _R_Config_SCI12_Stop
-                                  fff82148        33   func ,g         * 
+                                  fff82150        33   func ,g         * 
   _R_Config_SCI12_SPI_Master_Send_Receive
-                                  fff8217b        3f   func ,g         * 
+                                  fff82183        3f   func ,g         * 
 FILE=.\src\smc_gen\Config_SCI12\Config_SCI12_user.obj
-                                  fff821ba  fff8226b        b2
+                                  fff821c2  fff82273        b2
   _R_Config_SCI12_Create_UserInit
-                                  fff821ba         1   func ,g         * 
+                                  fff821c2         1   func ,g         * 
   _r_Config_SCI12_transmit_interrupt
-                                  fff821bb        33   func ,l         * 
+                                  fff821c3        33   func ,l         * 
   _r_Config_SCI12_transmitend_interrupt
-                                  fff821ee        15   func ,g         * 
+                                  fff821f6        15   func ,g         * 
   _r_Config_SCI12_receive_interrupt
-                                  fff82203        52   func ,l         * 
+                                  fff8220b        52   func ,l         * 
   _r_Config_SCI12_receiveerror_interrupt
-                                  fff82255        14   func ,g         * 
+                                  fff8225d        14   func ,g         * 
   _r_Config_SCI12_callback_transmitend
-                                  fff82269         1   func ,l         * 
+                                  fff82271         1   func ,l         * 
   _r_Config_SCI12_callback_receiveend
-                                  fff8226a         1   func ,l         * 
+                                  fff82272         1   func ,l         * 
   _r_Config_SCI12_callback_receiveerror
-                                  fff8226b         1   func ,l         * 
+                                  fff82273         1   func ,l         * 
 FILE=.\src\smc_gen\Config_SCI6\Config_SCI6.obj
-                                  fff8226c  fff8239e       133
+                                  fff82274  fff823a6       133
   _R_Config_SCI6_Create
-                                  fff8226c        63   func ,g         * 
+                                  fff82274        63   func ,g         * 
   _R_Config_SCI6_Start
-                                  fff822cf        23   func ,g         * 
+                                  fff822d7        23   func ,g         * 
   _R_Config_SCI6_Stop
-                                  fff822f2        3c   func ,g         * 
+                                  fff822fa        3c   func ,g         * 
   _R_Config_SCI6_Serial_Receive
-                                  fff8232e        2c   func ,g         * 
+                                  fff82336        2c   func ,g         * 
   _R_Config_SCI6_Serial_Send
-                                  fff8235a        45   func ,g         * 
+                                  fff82362        45   func ,g         * 
 FILE=.\src\smc_gen\Config_SCI6\Config_SCI6_user.obj
-                                  fff8239f  fff8244b        ad
+                                  fff823a7  fff82453        ad
   _R_Config_SCI6_Create_UserInit
-                                  fff8239f         1   func ,g         * 
+                                  fff823a7         1   func ,g         * 
   _r_Config_SCI6_transmit_interrupt
-                                  fff823a0        33   func ,l         * 
+                                  fff823a8        33   func ,l         * 
   _r_Config_SCI6_transmitend_interrupt
-                                  fff823d3        19   func ,g         * 
+                                  fff823db        19   func ,g         * 
   _r_Config_SCI6_receive_interrupt
-                                  fff823ec        49   func ,l         * 
+                                  fff823f4        49   func ,l         * 
   _r_Config_SCI6_receiveerror_interrupt
-                                  fff82435        14   func ,g         * 
+                                  fff8243d        14   func ,g         * 
   _r_Config_SCI6_callback_transmitend
-                                  fff82449         1   func ,l         * 
+                                  fff82451         1   func ,l         * 
   _r_Config_SCI6_callback_receiveend
-                                  fff8244a         1   func ,l         * 
+                                  fff82452         1   func ,l         * 
   _r_Config_SCI6_callback_receiveerror
-                                  fff8244b         1   func ,l         * 
+                                  fff82453         1   func ,l         * 
 FILE=.\src\smc_gen\Config_WDT\Config_WDT.obj
-                                  fff8244c  fff82467        1c
+                                  fff82454  fff8246f        1c
   _R_Config_WDT_Create
-                                  fff8244c        10   func ,g         * 
+                                  fff82454        10   func ,g         * 
   _R_Config_WDT_Restart
-                                  fff8245c         c   func ,g         * 
+                                  fff82464         c   func ,g         * 
 FILE=.\src\smc_gen\Config_WDT\Config_WDT_user.obj
-                                  fff82468  fff82468         1
+                                  fff82470  fff82470         1
   _R_Config_WDT_Create_UserInit
-                                  fff82468         1   func ,g         * 
+                                  fff82470         1   func ,g         * 
 FILE=.\src\smc_gen\general\r_cg_hardware_setup.obj
-                                  fff82469  fff82553        eb
+                                  fff82471  fff8255b        eb
   _r_undefined_exception
-                                  fff82469         1   func ,g         * 
+                                  fff82471         1   func ,g         * 
   _R_Systeminit
-                                  fff8246a        ea   func ,g         * 
+                                  fff82472        ea   func ,g         * 
 FILE=.\src\smc_gen\general\r_smc_cgc.obj
-                                  fff82554  fff82557         4
+                                  fff8255c  fff8255f         4
   _R_CGC_Create
-                                  fff82554         4   func ,g         * 
+                                  fff8255c         4   func ,g         * 
 FILE=.\src\smc_gen\general\r_smc_cgc_user.obj
-                                  fff82558  fff82558         1
+                                  fff82560  fff82560         1
   _R_CGC_Create_UserInit
-                                  fff82558         1   func ,g         * 
+                                  fff82560         1   func ,g         * 
 FILE=.\src\smc_gen\general\r_smc_interrupt.obj
-                                  fff82559  fff8257c        24
+                                  fff82561  fff82584        24
   _R_Interrupt_Create
-                                  fff82559        24   func ,g         * 
+                                  fff82561        24   func ,g         * 
 FILE=.\src\smc_gen\r_bsp\board\generic_rx72t\hwsetup.obj
-                                  fff8257d  fff825aa        2e
+                                  fff82585  fff825b2        2e
   _hardware_setup
-                                  fff8257d        13   func ,g         * 
+                                  fff82585        13   func ,g         * 
   _rom_cache_function_set
-                                  fff82590         c   func ,l         * 
+                                  fff82598         c   func ,l         * 
   _output_ports_configure
-                                  fff8259c         2   func ,l         * 
+                                  fff825a4         2   func ,l         * 
   _interrupts_configure
-                                  fff8259e         2   func ,l         * 
+                                  fff825a6         2   func ,l         * 
   _peripheral_modules_enable
-                                  fff825a0         4   func ,l         * 
+                                  fff825a8         4   func ,l         * 
   _bsp_volsr_initial_configure
-                                  fff825a4         7   func ,l         * 
+                                  fff825ac         7   func ,l         * 
 FILE=.\src\smc_gen\r_bsp\mcu\all\lowlvl.obj
-                                  fff825ab  fff825cc        22
+                                  fff825b3  fff825d4        22
   _charput
-                                  fff825ab        10   func ,g         * 
+                                  fff825b3        10   func ,g         * 
   _charget
-                                  fff825bb        12   func ,g         * 
+                                  fff825c3        12   func ,g         * 
 FILE=.\src\smc_gen\r_bsp\mcu\all\lowsrc.obj
-                                  fff825cd  fff82753       187
+                                  fff825d5  fff8275b       187
   _init_iolib
-                                  fff825cd        84   func ,g         * 
+                                  fff825d5        84   func ,g         * 
   _close_all
-                                  fff82651        2a   func ,g         * 
+                                  fff82659        2a   func ,g         * 
   _open
-                                  fff8267b        67   func ,g         * 
+                                  fff82683        67   func ,g         * 
   _close
-                                  fff826e2         3   func ,g         * 
+                                  fff826ea         3   func ,g         * 
   _write
-                                  fff826e5        37   func ,g         * 
+                                  fff826ed        37   func ,g         * 
   _read
-                                  fff8271c        34   func ,g         * 
+                                  fff82724        34   func ,g         * 
   _lseek
-                                  fff82750         4   func ,g         * 
+                                  fff82758         4   func ,g         * 
 FILE=.\src\smc_gen\r_bsp\mcu\all\r_bsp_common.obj
-                                  fff82754  fff82824        d1
+                                  fff8275c  fff8282c        d1
   _R_BSP_GetVersion
-                                  fff82754         6   func ,g         * 
+                                  fff8275c         6   func ,g         * 
   _R_BSP_GetIClkFreqHz
-                                  fff8275a         4   func ,g         * 
+                                  fff82762         4   func ,g         * 
   _R_BSP_SoftwareDelay
-                                  fff8275e        c7   func ,g         * 
+                                  fff82766        c7   func ,g         * 
 FILE=.\src\smc_gen\r_bsp\mcu\all\r_bsp_cpu.obj
-                                  fff82825  fff82a0d       1e9
+                                  fff8282d  fff82a15       1e9
   _R_BSP_InterruptsDisable
-                                  fff82825         9   func ,g         * 
+                                  fff8282d         9   func ,g         * 
   _R_BSP_InterruptsEnable
-                                  fff8282e         9   func ,g         * 
+                                  fff82836         9   func ,g         * 
   _R_BSP_CpuInterruptLevelRead
-                                  fff82837         8   func ,g         * 
+                                  fff8283f         8   func ,g         * 
   _R_BSP_CpuInterruptLevelWrite
-                                  fff8283f        5c   func ,g         * 
+                                  fff82847        5c   func ,g         * 
   _R_BSP_RegisterProtectEnable
-                                  fff8289b        67   func ,g         * 
+                                  fff828a3        67   func ,g         * 
   _R_BSP_RegisterProtectDisable
-                                  fff82902        5d   func ,g         * 
+                                  fff8290a        5d   func ,g         * 
   _R_BSP_VoltageLevelSetting
-                                  fff8295f        79   func ,g         * 
+                                  fff82967        79   func ,g         * 
   _R_BSP_SoftwareReset
-                                  fff829d8        11   func ,g         * 
+                                  fff829e0        11   func ,g         * 
   _bsp_register_protect_open
-                                  fff829e9        12   func ,g         * 
+                                  fff829f1        12   func ,g         * 
   _bsp_ram_initialize
-                                  fff829fb        13   func ,g         * 
+                                  fff82a03        13   func ,g         * 
 FILE=.\src\smc_gen\r_bsp\mcu\all\r_bsp_interrupts.obj
-                                  fff82a0e  fff82d9e       391
+                                  fff82a16  fff82da6       391
   _R_BSP_InterruptRequestEnable
-                                  fff82a0e         e   func ,g         * 
+                                  fff82a16         e   func ,g         * 
   _R_BSP_InterruptRequestDisable
-                                  fff82a1c         e   func ,g         * 
+                                  fff82a24         e   func ,g         * 
   _bsp_interrupt_open
-                                  fff82a2a        1a   func ,g         * 
+                                  fff82a32        1a   func ,g         * 
   _R_BSP_InterruptWrite
-                                  fff82a44        31   func ,g         * 
+                                  fff82a4c        31   func ,g         * 
   _R_BSP_InterruptRead
-                                  fff82a75        1b   func ,g         * 
+                                  fff82a7d        1b   func ,g         * 
   _R_BSP_InterruptControl
-                                  fff82a90        75   func ,g         * 
+                                  fff82a98        75   func ,g         * 
   _bsp_fit_interrupts_control
-                                  fff82b05        40   func ,l         * 
+                                  fff82b0d        40   func ,l         * 
   _bsp_gr_int_enable_disable
-                                  fff82b45        f9   func ,l         * 
+                                  fff82b4d        f9   func ,l         * 
   _excep_supervisor_inst_isr
-                                  fff82c3e        17   func ,g         * 
+                                  fff82c46        17   func ,g         * 
   _excep_access_isr
-                                  fff82c55        17   func ,g         * 
+                                  fff82c5d        17   func ,g         * 
   _excep_undefined_inst_isr
-                                  fff82c6c        17   func ,g         * 
+                                  fff82c74        17   func ,g         * 
   _excep_floating_point_isr
-                                  fff82c83        21   func ,g         * 
+                                  fff82c8b        21   func ,g         * 
   _non_maskable_isr
-                                  fff82ca4        c6   func ,g         * 
+                                  fff82cac        c6   func ,g         * 
   _undefined_interrupt_source_isr
-                                  fff82d6a        17   func ,g         * 
+                                  fff82d72        17   func ,g         * 
   _bus_error_isr
-                                  fff82d81        1e   func ,g         * 
+                                  fff82d89        1e   func ,g         * 
 FILE=.\src\smc_gen\r_bsp\mcu\all\r_bsp_locking.obj
-                                  fff82d9f  fff82dce        30
+                                  fff82da7  fff82dd6        30
   _R_BSP_SoftwareLock
-                                  fff82d9f        10   func ,g         * 
+                                  fff82da7        10   func ,g         * 
   _R_BSP_SoftwareUnlock
-                                  fff82daf         6   func ,g         * 
+                                  fff82db7         6   func ,g         * 
   _R_BSP_HardwareLock
-                                  fff82db5         d   func ,g         * 
+                                  fff82dbd         d   func ,g         * 
   _R_BSP_HardwareUnlock
-                                  fff82dc2         d   func ,g         * 
+                                  fff82dca         d   func ,g         * 
 FILE=.\src\smc_gen\r_bsp\mcu\all\sbrk.obj
-                                  fff82dcf  fff82def        21
+                                  fff82dd7  fff82df7        21
   _sbrk
-                                  fff82dcf        21   func ,g         * 
+                                  fff82dd7        21   func ,g         * 
 FILE=.\src\smc_gen\r_bsp\mcu\rx72t\mcu_clocks.obj
-                                  fff82df0  fff82f31       142
+                                  fff82df8  fff82f39       142
   _get_iclk_freq_hz
-                                  fff82df0        7e   func ,g         * 
+                                  fff82df8        7e   func ,g         * 
   _mcu_clock_setup
-                                  fff82e6e         0   func ,g         * 
+                                  fff82e76         0   func ,g         * 
   _operating_frequency_set
-                                  fff82e6e        52   func ,l         * 
+                                  fff82e76        52   func ,l         * 
   _clock_source_select
-                                  fff82ec0        72   func ,l         * 
+                                  fff82ec8        72   func ,l         * 
 FILE=.\src\smc_gen\r_bsp\mcu\rx72t\mcu_init.obj
-                                  fff82f32  fff82fe9        b8
+                                  fff82f3a  fff82ff1        b8
   _bsp_non_existent_port_init
-                                  fff82f32        b8   func ,g         * 
+                                  fff82f3a        b8   func ,g         * 
 FILE=.\src\smc_gen\r_bsp\mcu\rx72t\mcu_interrupts.obj
-                                  fff82fea  fff833d1       3e8
+                                  fff82ff2  fff833d9       3e8
   _bsp_interrupt_enable_disable
-                                  fff82fea        c0   func ,g         * 
+                                  fff82ff2        c0   func ,g         * 
   _group_bl0_handler_isr
-                                  fff830aa       126   func ,l         * 
+                                  fff830b2       126   func ,l         * 
   _group_bl1_handler_isr
-                                  fff831d0       17b   func ,l         * 
+                                  fff831d8       17b   func ,l         * 
   _group_al0_handler_isr
-                                  fff8334b        5a   func ,l         * 
+                                  fff83353        5a   func ,l         * 
   _group_be0_handler_isr
-                                  fff833a5        2d   func ,l         * 
+                                  fff833ad        2d   func ,l         * 
 FILE=.\src\smc_gen\r_bsp\mcu\rx72t\mcu_mapped_interrupts.obj
-                                  fff833d2  fff83487        b6
+                                  fff833da  fff8348f        b6
   _bsp_mapped_interrupt_open
-                                  fff833d2        b6   func ,g         * 
+                                  fff833da        b6   func ,g         * 
 FILE=.\src\smc_gen\r_pincfg\Pin.obj
-                                  fff83488  fff8382e       3a7
+                                  fff83490  fff83836       3a7
   _R_Pins_Create
-                                  fff83488       3a7   func ,g         * 
+                                  fff83490       3a7   func ,g         * 
 FILE=.\src\user\User_DRV8320H.obj
-                                  fff8382f  fff8383e        10
+                                  fff83837  fff83846        10
   _User_EnableGateDrive
-                                  fff8382f         8   func ,g         * 
-  _User_DisableGateDrive
                                   fff83837         8   func ,g         * 
+  _User_DisableGateDrive
+                                  fff8383f         8   func ,g         * 
 FILE=.\src\user\User_MA730.obj
-                                  fff8383f  fff838fc        be
+                                  fff83847  fff83908        c2
   _User_MA730_Init
-                                  fff8383f        3f   func ,g         * 
+                                  fff83847        3f   func ,g         * 
   _User_MA730_Transfer16
-                                  fff8387e        1b   func ,g         * 
+                                  fff83886        1b   func ,g         * 
+  _User_MA730_ReadAngle
+                                  fff838a1         4   func ,g         * 
   _User_MA730_ReadRegister
-                                  fff83899        31   func ,g         * 
+                                  fff838a5        31   func ,g         * 
   _User_MA730_WriteRegister
-                                  fff838ca        33   func ,g         * 
+                                  fff838d6        33   func ,g         * 
 FILE=.\src\user\User_MotorCtrl.obj
-                                  fff838fd  fff84091       795
+                                  fff83909  fff840fd       7f5
   _User_Motor_Ctrl
-                                  fff838fd        11   func ,g         * 
+                                  fff83909        11   func ,g         * 
+  _User_Init_Motor_Ctrl
+                                  fff8391a        1f   func ,g         * 
   _User_SetADCAmpOffset
-                                  fff8390e        d2   func ,g         * 
+                                  fff83939       108   func ,g         * 
   _User_Motor_Ctrl_Current
-                                  fff839e0       582   func ,g         * 
+                                  fff83a41       58d   func ,g         * 
   _User_Motor_Ctrl_Speed
-                                  fff83f62        ba   func ,g         * 
+                                  fff83fce        ba   func ,g         * 
   _User_3rd_Harmonic_Add
-                                  fff8401c        76   func ,g         * 
+                                  fff84088        76   func ,g         * 
 FILE=.\src\user\User_RTT.obj
-                                  fff84092  fff84246       1b5
+                                  fff840fe  fff842b2       1b5
   _User_RTT_Init
-                                  fff84092        85   func ,g         * 
+                                  fff840fe        85   func ,g         * 
   _User_RTT_Write
-                                  fff84117         8   func ,g         * 
+                                  fff84183         8   func ,g         * 
   _User_RTT_WriteChannel
-                                  fff8411f        6f   func ,l         * 
+                                  fff8418b        6f   func ,l         * 
   _User_RTT_WriteString
-                                  fff8418e        28   func ,g         * 
+                                  fff841fa        28   func ,g         * 
   _User_RTT_PutChar
-                                  fff841b6         e   func ,g         * 
+                                  fff84222         e   func ,g         * 
   _User_RTT_Printf
-                                  fff841c4        39   func ,g         * 
+                                  fff84230        39   func ,g         * 
   _User_RTT_ScopeWrite
-                                  fff841fd        41   func ,g         * 
+                                  fff84269        41   func ,g         * 
   _User_RTT_ScopeGetDropped
-                                  fff8423e         9   func ,g         * 
+                                  fff842aa         9   func ,g         * 
 FILE=cosf
-                                  fff84247  fff84274        2e
+                                  fff842b3  fff842e0        2e
   _cosf
-                                  fff84247        2e   func ,g         * 
+                                  fff842b3        2e   func ,g         * 
   _cos
-                                  fff84247         0   func ,g         * 
+                                  fff842b3         0   func ,g         * 
   _cosl
-                                  fff84247         0   func ,g         * 
+                                  fff842b3         0   func ,g         * 
 FILE=sinf
-                                  fff84275  fff842af        3b
+                                  fff842e1  fff8431b        3b
   _sinf
-                                  fff84275        3b   func ,g         * 
+                                  fff842e1        3b   func ,g         * 
   _sin
-                                  fff84275         0   func ,g         * 
+                                  fff842e1         0   func ,g         * 
   _sinl
-                                  fff84275         0   func ,g         * 
+                                  fff842e1         0   func ,g         * 
 FILE=fmodf
-                                  fff842b0  fff842de        2f
+                                  fff8431c  fff8434a        2f
   _fmodf
-                                  fff842b0        2f   func ,g         * 
+                                  fff8431c        2f   func ,g         * 
   _fmod
-                                  fff842b0         0   func ,g         * 
+                                  fff8431c         0   func ,g         * 
   _fmodl
-                                  fff842b0         0   func ,g         * 
+                                  fff8431c         0   func ,g         * 
 FILE=freopen
-                                  fff842df  fff8430b        2d
+                                  fff8434b  fff84377        2d
   _freopen
-                                  fff842df        2d   func ,g         * 
+                                  fff8434b        2d   func ,g         * 
 FILE=fclose
-                                  fff8430c  fff8435f        54
+                                  fff84378  fff843cb        54
   _fclose
-                                  fff8430c        54   func ,g         * 
+                                  fff84378        54   func ,g         * 
 FILE=vsnprintf
-                                  fff84360  fff843b8        59
+                                  fff843cc  fff84424        59
   _prout
-                                  fff84360        27   func ,l         * 
+                                  fff843cc        27   func ,l         * 
   _vsnprintf
-                                  fff84387        32   func ,g         * 
+                                  fff843f3        32   func ,g         * 
 FILE=__COM_DIV64u
-                                  fff843b9  fff84451        99
+                                  fff84425  fff844bd        99
   __COM_DIV64u
-                                  fff843b9         0   none ,g         * 
+                                  fff84425         0   none ,g         * 
   _Loop_Init
-                                  fff843c3         0   none ,l         * 
+                                  fff8442f         0   none ,l         * 
   _Loop
-                                  fff843cb         0   none ,l         * 
+                                  fff84437         0   none ,l         * 
   _DivStart
-                                  fff843d7         0   none ,l         * 
+                                  fff84443         0   none ,l         * 
   _Success
-                                  fff843e5         0   none ,l         * 
-  _DivEnd
-                                  fff843f1         0   none ,l         * 
-  IXI6DIV
-                                  fff843f6         0   none ,l         * 
-  IXI4DIV
-                                  fff84408         0   none ,l         * 
-  IXI2DIV
-                                  fff84418         0   none ,l         * 
-  I8I2DIV
-                                  fff84420         0   none ,l         * 
-  I4I2DIV
-                                  fff8444e         0   none ,l         * 
-  _i8divU_End
                                   fff84451         0   none ,l         * 
-FILE=__initsct
-                                  fff84452  fff8449b        4a
-  __INITSCT
-                                  fff84452         0   none ,g         * 
-  loop1
-                                  fff84464         0   none ,l         * 
-  next_loop1
-                                  fff84472         0   none ,l         * 
-  loop3
-                                  fff84484         0   none ,l         * 
-  next_loop3
-                                  fff84495         0   none ,l         * 
-FILE=_i_fmds
-                                  fff8449c  fff84569        ce
-  __in_fmods
-                                  fff8449c        ce   func ,g         * 
-FILE=sincosfsub
-                                  fff8456a  fff8464f        e6
-  ___poly_sinf
-                                  fff8456a        31   func ,g         * 
-  ___poly_cosf
-                                  fff8459b        28   func ,g         * 
-  _poly_cosfn
-                                  fff845c3         7   func ,l         * 
-  _poly_sinfn
-                                  fff845ca         5   func ,l         * 
-  _sincosf_special
-                                  fff845cf        31   func ,l         * 
-  ___internal_sincosf
-                                  fff84600        50   func ,g         * 
-FILE=fflush
-                                  fff84650  fff846d1        82
-  _fflush
-                                  fff84650        82   func ,g         * 
-FILE=xfoprep
-                                  fff846d2  fff847a3        d2
-  __Foprep
-                                  fff846d2        d2   func ,g         * 
-FILE=xfofind
-                                  fff847a4  fff84830        8d
-  __Fofind
-                                  fff847a4        44   func ,g         * 
-  __Fofree
-                                  fff847e8        49   func ,g         * 
-FILE=xprintf
-                                  fff84831  fff84a80       250
-  __Printf
-                                  fff84831       250   func ,g         * 
-FILE=free
-                                  fff84a81  fff84b02        82
-  _free
-                                  fff84a81        82   func ,g         * 
-FILE=nanfval
-                                  fff84b03  fff84b09         7
-  ___nanf_value
-                                  fff84b03         7   func ,g         * 
-FILE=xputfld
-                                  fff84b0a  fff84f6b       462
-  __Putfld
-                                  fff84b0a       462   func ,g         * 
-FILE=xfopen
-                                  fff84f6c  fff84f9b        30
-  __Fopen
-                                  fff84f6c        30   func ,g         * 
-FILE=xvacopy
-                                  fff84f9c  fff84f9e         3
-  __Vacopy
-                                  fff84f9c         3   func ,g         * 
-FILE=xputtxt
-                                  fff84f9f  fff851f6       258
-  __Puttxt
-                                  fff84f9f       258   func ,g         * 
-FILE=strchr
-                                  fff851f7  fff85209        13
-  _strchr
-                                  fff851f7        13   func ,g         * 
-FILE=xctype
-                                  fff8520a  fff8521f        16
-  __Getpctype
-                                  fff8520a        16   func ,g         * 
-FILE=malloc
-                                  fff85220  fff852fa        db
-  _findmem
-                                  fff85220        79   func ,l         * 
-  _malloc
-                                  fff85299        62   func ,g         * 
-FILE=xldtob
-                                  fff852fb  fff856d1       3d7
-  __Ldtob
-                                  fff852fb       3d7   func ,g         * 
-FILE=xputstr
-                                  fff856d2  fff857ad        dc
-  __Putstr
-                                  fff856d2        dc   func ,g         * 
-FILE=xlitob
-                                  fff857ae  fff858b7       10a
-  __Litob
-                                  fff857ae       10a   func ,g         * 
-FILE=xgetmem
-                                  fff858b8  fff858d2        1b
-  __Getmem
-                                  fff858b8        1b   func ,g         * 
-FILE=xgenld
-                                  fff858d3  fff85b5b       289
-  __Genld
-                                  fff858d3       289   func ,g         * 
-FILE=xwctomb
-                                  fff85b5c  fff85c9f       144
-  __Wctombx
-                                  fff85b5c       100   func ,g         * 
-  __Wctomb
-                                  fff85c5c        44   func ,g         * 
-FILE=xstate
-                                  fff85ca0  fff85cd1        32
-  __Getmbcurmax
-                                  fff85ca0        16   func ,g         * 
-  __Getpmbstate
-                                  fff85cb6        1c   func ,g         * 
-FILE=xldscale
-                                  fff85cd2  fff85cd5         4
-  __LDscale
-                                  fff85cd2         4   func ,g         * 
-FILE=xldunsca
-                                  fff85cd6  fff85cd9         4
-  __LDunscale
-                                  fff85cd6         4   func ,g         * 
-FILE=__COM_MOD64u
-                                  fff85cda  fff85d60        87
-  __COM_MOD64u
-                                  fff85cda         0   none ,g         * 
-  _Loop_Init
-                                  fff85ce4         0   none ,l         * 
-  _Loop
-                                  fff85ce8         0   none ,l         * 
-  _DivStart
-                                  fff85cf4         0   none ,l         * 
-  _Success
-                                  fff85d02         0   none ,l         * 
   _DivEnd
-                                  fff85d0a         0   none ,l         * 
+                                  fff8445d         0   none ,l         * 
   IXI6DIV
-                                  fff85d0b         0   none ,l         * 
+                                  fff84462         0   none ,l         * 
   IXI4DIV
-                                  fff85d1d         0   none ,l         * 
+                                  fff84474         0   none ,l         * 
   IXI2DIV
-                                  fff85d2d         0   none ,l         * 
+                                  fff84484         0   none ,l         * 
   I8I2DIV
-                                  fff85d35         0   none ,l         * 
+                                  fff8448c         0   none ,l         * 
   I4I2DIV
-                                  fff85d55         0   none ,l         * 
+                                  fff844ba         0   none ,l         * 
+  _i8divU_End
+                                  fff844bd         0   none ,l         * 
+FILE=__initsct
+                                  fff844be  fff84507        4a
+  __INITSCT
+                                  fff844be         0   none ,g         * 
+  loop1
+                                  fff844d0         0   none ,l         * 
+  next_loop1
+                                  fff844de         0   none ,l         * 
+  loop3
+                                  fff844f0         0   none ,l         * 
+  next_loop3
+                                  fff84501         0   none ,l         * 
+FILE=_i_fmds
+                                  fff84508  fff845d5        ce
+  __in_fmods
+                                  fff84508        ce   func ,g         * 
+FILE=sincosfsub
+                                  fff845d6  fff846bb        e6
+  ___poly_sinf
+                                  fff845d6        31   func ,g         * 
+  ___poly_cosf
+                                  fff84607        28   func ,g         * 
+  _poly_cosfn
+                                  fff8462f         7   func ,l         * 
+  _poly_sinfn
+                                  fff84636         5   func ,l         * 
+  _sincosf_special
+                                  fff8463b        31   func ,l         * 
+  ___internal_sincosf
+                                  fff8466c        50   func ,g         * 
+FILE=fflush
+                                  fff846bc  fff8473d        82
+  _fflush
+                                  fff846bc        82   func ,g         * 
+FILE=xfoprep
+                                  fff8473e  fff8480f        d2
+  __Foprep
+                                  fff8473e        d2   func ,g         * 
+FILE=xfofind
+                                  fff84810  fff8489c        8d
+  __Fofind
+                                  fff84810        44   func ,g         * 
+  __Fofree
+                                  fff84854        49   func ,g         * 
+FILE=xprintf
+                                  fff8489d  fff84aec       250
+  __Printf
+                                  fff8489d       250   func ,g         * 
+FILE=free
+                                  fff84aed  fff84b6e        82
+  _free
+                                  fff84aed        82   func ,g         * 
+FILE=nanfval
+                                  fff84b6f  fff84b75         7
+  ___nanf_value
+                                  fff84b6f         7   func ,g         * 
+FILE=xputfld
+                                  fff84b76  fff84fd7       462
+  __Putfld
+                                  fff84b76       462   func ,g         * 
+FILE=xfopen
+                                  fff84fd8  fff85007        30
+  __Fopen
+                                  fff84fd8        30   func ,g         * 
+FILE=xvacopy
+                                  fff85008  fff8500a         3
+  __Vacopy
+                                  fff85008         3   func ,g         * 
+FILE=xputtxt
+                                  fff8500b  fff85262       258
+  __Puttxt
+                                  fff8500b       258   func ,g         * 
+FILE=strchr
+                                  fff85263  fff85275        13
+  _strchr
+                                  fff85263        13   func ,g         * 
+FILE=xctype
+                                  fff85276  fff8528b        16
+  __Getpctype
+                                  fff85276        16   func ,g         * 
+FILE=malloc
+                                  fff8528c  fff85366        db
+  _findmem
+                                  fff8528c        79   func ,l         * 
+  _malloc
+                                  fff85305        62   func ,g         * 
+FILE=xldtob
+                                  fff85367  fff8573d       3d7
+  __Ldtob
+                                  fff85367       3d7   func ,g         * 
+FILE=xputstr
+                                  fff8573e  fff85819        dc
+  __Putstr
+                                  fff8573e        dc   func ,g         * 
+FILE=xlitob
+                                  fff8581a  fff85923       10a
+  __Litob
+                                  fff8581a       10a   func ,g         * 
+FILE=xgetmem
+                                  fff85924  fff8593e        1b
+  __Getmem
+                                  fff85924        1b   func ,g         * 
+FILE=xgenld
+                                  fff8593f  fff85bc7       289
+  __Genld
+                                  fff8593f       289   func ,g         * 
+FILE=xwctomb
+                                  fff85bc8  fff85d0b       144
+  __Wctombx
+                                  fff85bc8       100   func ,g         * 
+  __Wctomb
+                                  fff85cc8        44   func ,g         * 
+FILE=xstate
+                                  fff85d0c  fff85d3d        32
+  __Getmbcurmax
+                                  fff85d0c        16   func ,g         * 
+  __Getpmbstate
+                                  fff85d22        1c   func ,g         * 
+FILE=xldscale
+                                  fff85d3e  fff85d41         4
+  __LDscale
+                                  fff85d3e         4   func ,g         * 
+FILE=xldunsca
+                                  fff85d42  fff85d45         4
+  __LDunscale
+                                  fff85d42         4   func ,g         * 
+FILE=__COM_MOD64u
+                                  fff85d46  fff85dcc        87
+  __COM_MOD64u
+                                  fff85d46         0   none ,g         * 
+  _Loop_Init
+                                  fff85d50         0   none ,l         * 
+  _Loop
+                                  fff85d54         0   none ,l         * 
+  _DivStart
+                                  fff85d60         0   none ,l         * 
+  _Success
+                                  fff85d6e         0   none ,l         * 
+  _DivEnd
+                                  fff85d76         0   none ,l         * 
+  IXI6DIV
+                                  fff85d77         0   none ,l         * 
+  IXI4DIV
+                                  fff85d89         0   none ,l         * 
+  IXI2DIV
+                                  fff85d99         0   none ,l         * 
+  I8I2DIV
+                                  fff85da1         0   none ,l         * 
+  I4I2DIV
+                                  fff85dc1         0   none ,l         * 
 FILE=_div
-                                  fff85d61  fff85d6c         c
+                                  fff85dcd  fff85dd8         c
   _ldiv
-                                  fff85d61         0   none ,g         * 
+                                  fff85dcd         0   none ,g         * 
   _div
-                                  fff85d61         0   none ,g         * 
+                                  fff85dcd         0   none ,g         * 
 FILE=localeco
-                                  fff85d6d  fff85d73         7
+                                  fff85dd9  fff85ddf         7
   _localeconv
-                                  fff85d6d         7   func ,g         * 
+                                  fff85dd9         7   func ,g         * 
 FILE=xwcstate
-                                  fff85d74  fff85d8f        1c
+                                  fff85de0  fff85dfb        1c
   __Getpwcstate
-                                  fff85d74        1c   func ,g         * 
+                                  fff85de0        1c   func ,g         * 
 FILE=xfdscale
-                                  fff85d90  fff85e9c       10d
+                                  fff85dfc  fff85f08       10d
   __FDscale
-                                  fff85d90       10d   func ,g         * 
+                                  fff85dfc       10d   func ,g         * 
 FILE=xfdunsca
-                                  fff85e9d  fff85ef1        55
+                                  fff85f09  fff85f5d        55
   __FDunscale
-                                  fff85e9d        55   func ,g         * 
+                                  fff85f09        55   func ,g         * 
 FILE=xfdnorm
-                                  fff85ef2  fff85f58        67
+                                  fff85f5e  fff85fc4        67
   __FDnorm
-                                  fff85ef2        67   func ,g         * 
+                                  fff85f5e        67   func ,g         * 
 
 SECTION=EXCEPTVECT
 FILE=.\src\smc_gen\r_bsp\mcu\rx72t\vecttbl.obj

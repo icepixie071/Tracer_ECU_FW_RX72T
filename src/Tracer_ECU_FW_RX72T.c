@@ -37,6 +37,7 @@
 #include "Config_CMT0.h"
 #include "Config_SCI6.h"
 
+#include "User_MotorCtrl.h"
 #include "User_DRV8320H.h"
 
 void main(void);
@@ -68,13 +69,16 @@ void main(void)
     // Enable all gate drivers
     User_DisableGateDrive();
 
-    // Start peripherals
+    // Start static peripherals
     R_Config_ICU_IRQ5_Start();
+    R_Config_RSPI0_Start();
+
+    // Applications
+    User_Init_Motor_Ctrl();
     R_Config_MTU1_Start();
     R_Config_MTU2_Start();
     R_Config_MTU3_MTU4_Start();
     R_Config_MTU6_MTU7_Start();
-    R_Config_RSPI0_Start();
 
     while(1)
     {

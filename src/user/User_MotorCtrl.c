@@ -15,10 +15,14 @@ Includes
 #include "r_cg_macrodriver.h"
 #include "mathf.h"
 #include "Config_S12AD0.h"
+#include "User_DRV8320H.h"
+#include "User_MA730.h"
 
 /***********************************************************************************************************************
 Global variables and functions
 ***********************************************************************************************************************/
+void User_Init_Motor_Ctrl(void);
+bool User_SetADCAmpOffset(void);
 void User_Motor_Ctrl_Current(void);
 void User_Motor_Ctrl_Speed(void);
 void User_3rd_Harmonic_Add(void);
@@ -104,7 +108,8 @@ float	cos_theta 	= 0.0;				// cosθ buffer
 
 /* 角度関連 */
 float	enc1_cnt			= 0.0;
-float	enc1_mech_ang 		= 0.0;
+float   enc1_mech_ang0      = 0.0;
+float	enc1_mech_ang1 		= 0.0;
 float	enc1_elec_ang0 		= 0.0;
 float	enc1_elec_ang1 		= 0.0;
 float	enc1_elec_ang1_pre 	= 0.0;
@@ -137,6 +142,29 @@ void User_Motor_Ctrl(void)
 }
 
 /***********************************************************************************************************************
+* Function Name: User_Init_Motor_Ctrl
+* Description  :
+* Arguments    : None
+* Return Value : None
+***********************************************************************************************************************/
+
+void User_Init_Motor_Ctrl(void)
+{
+    /* 無電流状態でADCオフセットを校正 */
+    User_DisableGateDrive();
+    (void)R_BSP_SoftwareDelay(100U, BSP_DELAY_MICROSECS);
+
+    while (!User_SetADCAmpOffset()) { nop(); }
+
+    /* エンコーダSPI初期化 */
+    User_MA730_Init(1U);
+/*
+    uint16_t ang_raw    = User_MA730_ReadAngle();
+    enc1_mech_ang0      = (float)ang_raw * (TWOPI / 65536.0);
+*/
+}
+
+/***********************************************************************************************************************
 * Function Name: User_SetADCAmpOffset
 * Description  :
 * Arguments    : None
@@ -161,6 +189,22 @@ bool User_SetADCAmpOffset(void)
         return true;
     }
 
+    /* Start ADC */
+    S12AD.ADCSR.BIT.ADST    = 1U;
+    S12AD1.ADCSR.BIT.ADST   = 1U;
+
+    /* Wait for ADC */
+    while ((S12AD.ADCSR.BIT.ADST || S12AD1.ADCSR.BIT.ADST)) { nop(); }
+
+    /* Get ADC result */
+    an000 = S12AD.ADDR0;
+    an001 = S12AD.ADDR1;
+    an002 = S12AD.ADDR2;
+    an100 = S12AD1.ADDR0;
+    an101 = S12AD1.ADDR1;
+    an102 = S12AD1.ADDR2;
+
+    /* 加算 */
     sum_buff_an000 += an000;
     sum_buff_an001 += an001;
     sum_buff_an002 += an002;
@@ -209,12 +253,6 @@ void User_Motor_Ctrl_Current(void)
     an100 = S12AD1.ADDR0;
     an101 = S12AD1.ADDR1;
     an102 = S12AD1.ADDR2;
-	
-    /* 無電流状態でADCオフセットを校正 */
-    if (!User_SetADCAmpOffset())
-    {
-        return;  /* 校正中 */
-    }
 
     /* ADC値 → 相電流：スター中点方向を正とする */
     iw = -(((float)an001 - (float)an001_offset) * 0.002116992929);
@@ -232,10 +270,14 @@ void User_Motor_Ctrl_Current(void)
 	ia0 = 0.8164965809280 * (iu - 0.5 * (iv + iw));			// Ia = sqrt(2/3) * {Iu - (Iv + Iw) / 2}
 	ib0 = 0.7071067811866 * (iv - iw);						// Ib = sqrt(1/2) * (Iv - Iw)
 	
-	/* Calc elec angle */
+    /* Test code */
+    uint16_t ang_raw    = User_MA730_ReadAngle();
+    enc1_mech_ang0      = (float)ang_raw * (TWOPI / 65536.0);
+
+    /* Calc elec angle */
 	enc1_cnt 		= (float)(MTU1.TCNT & 0x0FFF);
-	enc1_mech_ang	= (enc1_cnt / ENC_CNT_PPR) * TWOPI;
-	enc1_elec_ang0	= fmodf((enc1_mech_ang * POLE_PAIRS), TWOPI);
+	enc1_mech_ang1	= (enc1_cnt / ENC_CNT_PPR) * TWOPI;
+	enc1_elec_ang0	= fmodf((enc1_mech_ang1 * POLE_PAIRS), TWOPI);
 	
 	if (enc1_elec_ang0 < 0.0f) enc1_elec_ang0 += TWOPI;
 

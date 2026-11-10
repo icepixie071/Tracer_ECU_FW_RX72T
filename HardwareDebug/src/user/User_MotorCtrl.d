@@ -69,3 +69,7 @@ src/user/User_MotorCtrl.obj src/user/User_MotorCtrl.d: C:\Users\sekiy\Documents\
 C:\Users\sekiy\Documents\WorkSpace\e2studio_projects\Tracer_ECU_FW_RX72T\src\smc_gen\Config_S12AD0\Config_S12AD0.h:
 src/user/User_MotorCtrl.obj src/user/User_MotorCtrl.d: C:\Users\sekiy\Documents\WorkSpace\e2studio_projects\Tracer_ECU_FW_RX72T\src\smc_gen\general\r_cg_s12ad.h
 C:\Users\sekiy\Documents\WorkSpace\e2studio_projects\Tracer_ECU_FW_RX72T\src\smc_gen\general\r_cg_s12ad.h:
+src/user/User_MotorCtrl.obj src/user/User_MotorCtrl.d: ../src/user/User_DRV8320H.h
+../src/user/User_DRV8320H.h:
+src/user/User_MotorCtrl.obj src/user/User_MotorCtrl.d: ../src/user/User_MA730.h
+../src/user/User_MA730.h:

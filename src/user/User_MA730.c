@@ -16,6 +16,12 @@ Includes
 #include "Config_RSPI0.h"
 
 /***********************************************************************************************************************
+Macro definitions
+***********************************************************************************************************************/
+/* Read angle, or receive a pending register reply without issuing a new register command. */
+#define MA730_CMD_READ_ANGLE    (0x0000U)
+
+/***********************************************************************************************************************
 Global variables and functions
 ***********************************************************************************************************************/
 
@@ -46,7 +52,7 @@ void User_MA730_Init(uint8_t ssl)
 
 	(void)R_BSP_SoftwareDelay(300U, BSP_DELAY_MILLISECS);
 	/* Discard any pending reply. */
-	(void)User_MA730_Transfer16(0U);
+	(void)User_MA730_Transfer16(MA730_CMD_READ_ANGLE);
 }
 
 /***********************************************************************************************************************
@@ -78,6 +84,18 @@ uint16_t User_MA730_Transfer16(uint16_t tx)
 }
 
 /***********************************************************************************************************************
+* Function Name: User_MA730_ReadAngle
+* Description  : Read the absolute mechanical angle in the 16-bit SPI format.
+* Arguments    : None
+* Return Value : Raw angle; one revolution corresponds to 65536 counts
+***********************************************************************************************************************/
+
+uint16_t User_MA730_ReadAngle(void)
+{
+	return User_MA730_Transfer16(MA730_CMD_READ_ANGLE);
+}
+
+/***********************************************************************************************************************
 * Function Name: User_MA730_ReadRegister
 * Description  : Read an MA730 register using two SPI frames.
 * Arguments    : reg - register address (0 to 31)
@@ -93,7 +111,7 @@ uint8_t User_MA730_ReadRegister(uint8_t reg)
 	(void)R_BSP_SoftwareDelay(1U, BSP_DELAY_MICROSECS);
 
 	/* Second frame returns register data in the upper byte. */
-	reply = User_MA730_Transfer16(0U);
+	reply = User_MA730_Transfer16(MA730_CMD_READ_ANGLE);
 	(void)R_BSP_SoftwareDelay(1U, BSP_DELAY_MICROSECS);
 	return (uint8_t)(reply >> 8);
 }
@@ -115,7 +133,7 @@ uint8_t User_MA730_WriteRegister(uint8_t reg, uint8_t value)
 	(void)R_BSP_SoftwareDelay(21U, BSP_DELAY_MILLISECS);
 
 	/* Return the write response directly; the caller may compare it. */
-	reply = User_MA730_Transfer16(0U);
+	reply = User_MA730_Transfer16(MA730_CMD_READ_ANGLE);
 	(void)R_BSP_SoftwareDelay(1U, BSP_DELAY_MICROSECS);
 	return (uint8_t)(reply >> 8);
 }

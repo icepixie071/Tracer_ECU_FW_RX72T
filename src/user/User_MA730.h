@@ -44,6 +44,17 @@ void User_MA730_Init(uint8_t ssl);
 uint16_t User_MA730_Transfer16(uint16_t tx);
 
 /**
+ * @brief Read the absolute mechanical angle in the 16-bit SPI format.
+ * @return Raw angle scaled to 65536 counts per revolution (0 to less than 360 degrees).
+ * @pre Initialize the wrapper with User_MA730_Init(). No register reply may be pending.
+ * @note The MA730 provides 14 useful bits, left-aligned in the returned word.
+ *       Convert to radians with (float)raw * (2.0f * pi / 65536.0f).
+ *       This is the sensor angle, not a calibrated motor electrical angle.
+ *       Uses one blocking transfer; the existing single-caller and no-timeout rules apply.
+ */
+uint16_t User_MA730_ReadAngle(void);
+
+/**
  * @brief Read an MA730 register using a command frame and a response frame.
  * @param[in] reg Register address (0 to 31); use documented addresses.
  * @return Register data from the upper byte of the response frame.
