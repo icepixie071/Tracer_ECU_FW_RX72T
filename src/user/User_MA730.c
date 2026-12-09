@@ -21,6 +21,9 @@ Macro definitions
 /* Read angle, or receive a pending register reply without issuing a new register command. */
 #define MA730_CMD_READ_ANGLE    (0x0000U)
 
+#define MA730_REG_ZERO_LOW      (0x00U)
+#define MA730_REG_ZERO_HIGH     (0x01U)
+
 /***********************************************************************************************************************
 Global variables and functions
 ***********************************************************************************************************************/
@@ -136,4 +139,39 @@ uint8_t User_MA730_WriteRegister(uint8_t reg, uint8_t value)
 	reply = User_MA730_Transfer16(MA730_CMD_READ_ANGLE);
 	(void)R_BSP_SoftwareDelay(1U, BSP_DELAY_MICROSECS);
 	return (uint8_t)(reply >> 8);
+}
+
+/***********************************************************************************************************************
+* Function Name: User_MA730_SetZeroPosition
+* Description  : Set the sensor zero angle used by the ABZ index.
+* Arguments    : angle - uncorrected mechanical angle (65536 counts per revolution)
+* Return Value : true if both register bytes match the requested setting
+***********************************************************************************************************************/
+
+bool User_MA730_SetZeroPosition(uint16_t angle)
+{
+	uint16_t zero;
+	uint8_t low;
+	uint8_t high;
+
+	/* The Z registers store the complementary angle. */
+	zero = (uint16_t)(0U - angle);
+	low = (uint8_t)zero;
+	high = (uint8_t)(zero >> 8);
+
+	if (User_MA730_ReadRegister(MA730_REG_ZERO_LOW) != low)
+	{
+		if (User_MA730_WriteRegister(MA730_REG_ZERO_LOW, low) != low)
+		{
+			return false;
+		}
+	}
+	if (User_MA730_ReadRegister(MA730_REG_ZERO_HIGH) != high)
+	{
+		if (User_MA730_WriteRegister(MA730_REG_ZERO_HIGH, high) != high)
+		{
+			return false;
+		}
+	}
+	return true;
 }

@@ -10,6 +10,7 @@
 /***********************************************************************************************************************
 Includes
 ***********************************************************************************************************************/
+#include <stdbool.h>
 #include <stdint.h>
 
 /***********************************************************************************************************************
@@ -74,5 +75,17 @@ uint8_t User_MA730_ReadRegister(uint8_t reg);
  *       the command and 1 us after the response frame.
  */
 uint8_t User_MA730_WriteRegister(uint8_t reg, uint8_t value);
+
+
+/**
+ * @brief Set the sensor zero angle used by the ABZ index and angle output.
+ * @param[in] angle Uncorrected mechanical angle (65536 counts per revolution).
+ * @return true if both register bytes match; false if a write response differs.
+ * @pre Initialize the wrapper with User_MA730_Init().
+ * @note User_MA730_ReadAngle() includes any existing zero setting.
+ *       Only changed bytes are programmed in NVM, with a 21 ms wait per write.
+ *       On failure, the setting may be partially updated. Retry with the same angle.
+ */
+bool User_MA730_SetZeroPosition(uint16_t angle);
 
 #endif
