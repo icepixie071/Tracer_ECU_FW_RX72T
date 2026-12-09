@@ -20,7 +20,7 @@ Macro definitions
 #define ONEPI					(3.1415926535)			// 1ƒÎ
 #define TWOPI 					(6.2831853072)			// 2ƒÎ
 
-#define TS_CURRENT				(0.00005)				// Sampling period [s]
+#define TS_CURRENT				(0.000025)				// Sampling period [s]
 
 #define V1_LIM					(3.6)					// reference voltage limit [V]
 #define I1_LIM					(10.0)					// reference current limit [A]

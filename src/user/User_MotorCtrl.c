@@ -107,14 +107,12 @@ float	sin_theta 	= 0.0;				// sinθ buffer
 float	cos_theta 	= 0.0;				// cosθ buffer
 
 /* 角度関連 */
-float	enc1_cnt			= 0.0;
-float   enc1_mech_ang0      = 0.0;
-float	enc1_mech_ang1 		= 0.0;
+float	enc1_abz_cnt	    = 0.0;
+float	enc1_mech_ang 		= 0.0;
 float	enc1_elec_ang0 		= 0.0;
 float	enc1_elec_ang1 		= 0.0;
-float	enc1_elec_ang1_pre 	= 0.0;
-float	enc1_elec_diff 		= 0.0;
-float	enc1_elec_ang_off	= 0.0;
+float   enc1_mech_ang_ofst  = 0.0;
+float	enc1_elec_ang_ofst	= 0.0;
 float	elec_ang_forced 	= 0.0;
 float	enc1_n_rpm			= 0.0;
 
@@ -152,16 +150,21 @@ void User_Init_Motor_Ctrl(void)
 {
     /* 無電流状態でADCオフセットを校正 */
     User_DisableGateDrive();
-    (void)R_BSP_SoftwareDelay(100U, BSP_DELAY_MICROSECS);
+    (void)R_BSP_SoftwareDelay(100U, BSP_DELAY_MILLISECS);
 
     while (!User_SetADCAmpOffset()) { nop(); }
 
     /* エンコーダSPI初期化 */
     User_MA730_Init(1U);
-/*
-    uint16_t ang_raw    = User_MA730_ReadAngle();
-    enc1_mech_ang0      = (float)ang_raw * (TWOPI / 65536.0);
-*/
+
+    /* Vref uvw 初期化 */
+    MTU3.TGRD = (uint16_t)MTU_CNT_MAX_VAL;
+    MTU4.TGRC = (uint16_t)MTU_CNT_MAX_VAL;
+    MTU4.TGRD = (uint16_t)MTU_CNT_MAX_VAL;
+
+    /* ゲートドライバ ON */
+    User_EnableGateDrive();
+    (void)R_BSP_SoftwareDelay(100U, BSP_DELAY_MILLISECS);
 }
 
 /***********************************************************************************************************************
@@ -255,41 +258,38 @@ void User_Motor_Ctrl_Current(void)
     an102 = S12AD1.ADDR2;
 
     /* ADC値 → 相電流：スター中点方向を正とする */
-    iw = -(((float)an001 - (float)an001_offset) * 0.002116992929);
-    iv = -(((float)an000 - (float)an000_offset) * 0.002116992929);
+    iw = -(((float)an001 - (float)an001_offset) * 0.002116992929f);
+    iv = -(((float)an000 - (float)an000_offset) * 0.002116992929f);
 
 #if 1U
     /* 中性線のない3相系：iu + iv + iw = 0 */
-    iu = -(((float)an102 - (float)an102_offset) * 0.002077046967);
+    iu = -(((float)an102 - (float)an102_offset) * 0.002077046967f);
 #else
     /* 中性線のない3相系：iu + iv + iw = 0 */
     iu = -iv - iw;
 #endif
 
     /* Iuvw → Iαβ（電力不変形Clarke変換） */
-	ia0 = 0.8164965809280 * (iu - 0.5 * (iv + iw));			// Ia = sqrt(2/3) * {Iu - (Iv + Iw) / 2}
-	ib0 = 0.7071067811866 * (iv - iw);						// Ib = sqrt(1/2) * (Iv - Iw)
-	
-    /* Test code */
-    uint16_t ang_raw    = User_MA730_ReadAngle();
-    enc1_mech_ang0      = (float)ang_raw * (TWOPI / 65536.0);
+	ia0 = 0.8164965809280f * (iu - 0.5f * (iv + iw));			// Ia = sqrt(2/3) * {Iu - (Iv + Iw) / 2}
+	ib0 = 0.7071067811866f * (iv - iw);						    // Ib = sqrt(1/2) * (Iv - Iw)
 
     /* Calc elec angle */
-	enc1_cnt 		= (float)(MTU1.TCNT & 0x0FFF);
-	enc1_mech_ang1	= (enc1_cnt / ENC_CNT_PPR) * TWOPI;
-	enc1_elec_ang0	= fmodf((enc1_mech_ang1 * POLE_PAIRS), TWOPI);
+	enc1_abz_cnt    = (float)(MTU1.TCNT & 0x0FFF);
+	enc1_mech_ang	= (enc1_abz_cnt / ENC_CNT_PPR) * TWOPI;
+	enc1_elec_ang0	= fmodf((enc1_mech_ang * POLE_PAIRS), TWOPI);
 	
 	if (enc1_elec_ang0 < 0.0f) enc1_elec_ang0 += TWOPI;
 
 	/* Calibration elec angle */
 	if (e_drv_status == DRV_STS_INV_ON_E_ANG_CALIB) 
 	{		
-		enc1_elec_ang_off	= enc1_elec_ang0;
-		enc1_elec_ang1		= 0.0;
+	    enc1_mech_ang_ofst  = (float)User_MA730_ReadAngle() * (TWOPI / 65536.0f);
+		enc1_elec_ang_ofst	= enc1_elec_ang0;
+		enc1_elec_ang1		= 0.0f;
 	}
 	else
 	{	
-		enc1_elec_ang1 = enc1_elec_ang0 - enc1_elec_ang_off;
+		enc1_elec_ang1 = enc1_elec_ang0 - enc1_elec_ang_ofst;
 	}
 	
 	if (enc1_elec_ang1 >= TWOPI) enc1_elec_ang1 -= TWOPI;
@@ -298,7 +298,7 @@ void User_Motor_Ctrl_Current(void)
 	/* Commutation mode */
 	if (e_drv_status == DRV_STS_INV_ON_F_COMMUTATION)
 	{
-		elec_ang_forced += 0.0001428 * 2.0;	// [rad/s]
+		elec_ang_forced += 0.0001428f * 2.0f;	// [rad/s]
 		
 		if (elec_ang_forced >= TWOPI) elec_ang_forced -= TWOPI;
 		if (elec_ang_forced < 0.0f)   elec_ang_forced += TWOPI;
@@ -327,57 +327,57 @@ void User_Motor_Ctrl_Current(void)
 	{
 		case DRV_STS_INV_OFF_CURR_CALIB:
 			
-			id_ref 		= 0.0;
-			iq_ref 		= 0.0;
-			id_err 		= 0.0;
-			iq_err 		= 0.0;
-			s_kid_acr	= 0.0;
-			s_kiq_acr 	= 0.0;
+			id_ref 		= 0.0f;
+			iq_ref 		= 0.0f;
+			id_err 		= 0.0f;
+			iq_err 		= 0.0f;
+			s_kid_acr	= 0.0f;
+			s_kiq_acr 	= 0.0f;
 
 			time_sts0 -= TS_CURRENT;
 			
-			if (time_sts0 <= 0.0) e_drv_status = DRV_STS_INV_ON_E_ANG_CALIB;
+			if (time_sts0 <= 0.0f) e_drv_status = DRV_STS_INV_ON_E_ANG_CALIB;
 			
 			break;
 			
 		case DRV_STS_INV_ON_E_ANG_CALIB:
 		
-			id_ref	= 0.5;
-			iq_ref 	= 0.0;
+			id_ref	= 0.5f;
+			iq_ref 	= 0.0f;
 			id_err 	= id_ref - s_lpf_id0;
 			iq_err 	= iq_ref - s_lpf_iq0;
 			
 			time_sts1 -= TS_CURRENT;
 			
-			if (time_sts1 <= 0.0) e_drv_status = DRV_STS_INV_ON_CURRENT_CTRL;
+			if (time_sts1 <= 0.0f) e_drv_status = DRV_STS_INV_ON_CURRENT_CTRL;
 
 			break;
 			
 		case DRV_STS_INV_ON_CURRENT_CTRL:
 
-			id_ref	= 0.0;
-			iq_ref	= 0.5;
+			id_ref	= 0.0f;
+			iq_ref	= 0.5f;
 			id_err 	= id_ref - s_lpf_id0;
 			iq_err 	= iq_ref - s_lpf_iq0;
 			break;
 			
 		case DRV_STS_INV_ON_F_COMMUTATION:
 		
-			id_ref 		= 0.0;
-			iq_ref 		= 0.0;
-			id_err 		= 0.0;
-			iq_err 		= 0.0;
-			s_kid_acr	= 0.0;
-			s_kiq_acr 	= 0.0;
+			id_ref 		= 0.0f;
+			iq_ref 		= 0.0f;
+			id_err 		= 0.0f;
+			iq_err 		= 0.0f;
+			s_kid_acr	= 0.0f;
+			s_kiq_acr 	= 0.0f;
 			break;
 	}
 	
 	/* Id ACR */
-	if ((vd0 >= V_REF_MAX) && (id_err > 0))
+	if ((vd0 >= V_REF_MAX) && (id_err > 0.0f))
 	{
 		/* do nothing */
 	}
-	else if ((vd0 <= V_REF_MIN) && (id_err < 0))
+	else if ((vd0 <= V_REF_MIN) && (id_err < 0.0f))
 	{
 		/* do nothing */		
 	}
@@ -395,11 +395,11 @@ void User_Motor_Ctrl_Current(void)
 	if (vd0 < V_REF_MIN)	vd0 = V_REF_MIN;				// Vd_refarence limitter (-)
 	
 	/* Iq ACR */
-	if ((vq0 >= V_REF_MAX) && (iq_err > 0))
+	if ((vq0 >= V_REF_MAX) && (iq_err > 0.0f))
 	{
 		/* do nothing */	
 	}
-	else if ((vq0 <= V_REF_MIN) && (iq_err < 0))
+	else if ((vq0 <= V_REF_MIN) && (iq_err < 0.0f))
 	{
 		/* do nothing */		
 	}
@@ -419,8 +419,8 @@ void User_Motor_Ctrl_Current(void)
 	/* Forced commutation */
 	if (e_drv_status == DRV_STS_INV_ON_F_COMMUTATION)
 	{
-		vd0 = 0.0; 
-		vq0 = V_REF_MAX * 0.25;
+		vd0 = 0.0f;
+		vq0 = V_REF_MAX * 0.25f;
 	}
 	
     /* Vdq -> Vab */
@@ -428,10 +428,10 @@ void User_Motor_Ctrl_Current(void)
     vb0 = vd0 * sin_theta + vq0 * cos_theta;
 
     /* Vab -> Vuvw */
-    va0_t = 0.40824892046 * va0;
-    vb0_t = 0.70710678118 * vb0;
+    va0_t = 0.40824892046f * va0;
+    vb0_t = 0.70710678118f * vb0;
 	
-    vu0 = 2.0 * va0_t;
+    vu0 = 2.0f * va0_t;
     vv0 = -va0_t + vb0_t;
     vw0 = -va0_t - vb0_t;
 
@@ -439,9 +439,9 @@ void User_Motor_Ctrl_Current(void)
 	User_3rd_Harmonic_Add();
 
 	/* Offset negative amplitude for PWM */
-	vu1 += 1.0;
-	vv1 += 1.0;
-	vw1 += 1.0;
+	vu1 += 1.0f;
+	vv1 += 1.0f;
+	vw1 += 1.0f;
 
 	if (vu1 > DUTY_RANGE_MAX) 	vu1 = DUTY_RANGE_MAX;
 	if (vu1 < DUTY_RANGE_MIN) 	vu1 = DUTY_RANGE_MIN;
@@ -452,14 +452,9 @@ void User_Motor_Ctrl_Current(void)
 	if (vw1 > DUTY_RANGE_MAX) 	vw1 = DUTY_RANGE_MAX;
 	if (vw1 < DUTY_RANGE_MIN) 	vw1 = DUTY_RANGE_MIN;
 
-	MTU3.TGRB = (uint16_t) MTU_CNT_MAX_VAL - (vu1 * MTU_CNT_CENTER_VAL);
-    MTU3.TGRD = (uint16_t) MTU_CNT_MAX_VAL - (vu1 * MTU_CNT_CENTER_VAL);
-	
-    MTU4.TGRA = (uint16_t) MTU_CNT_MAX_VAL - (vv1 * MTU_CNT_CENTER_VAL);
-    MTU4.TGRC = (uint16_t) MTU_CNT_MAX_VAL - (vv1 * MTU_CNT_CENTER_VAL);
-	
-    MTU4.TGRB = (uint16_t) MTU_CNT_MAX_VAL - (vw1 * MTU_CNT_CENTER_VAL);
-    MTU4.TGRD = (uint16_t) MTU_CNT_MAX_VAL - (vw1 * MTU_CNT_CENTER_VAL);
+	MTU3.TGRD = (uint16_t)(MTU_CNT_MAX_VAL - (vu1 * MTU_CNT_CENTER_VAL));
+	MTU4.TGRC = (uint16_t)(MTU_CNT_MAX_VAL - (vv1 * MTU_CNT_CENTER_VAL));
+	MTU4.TGRD = (uint16_t)(MTU_CNT_MAX_VAL - (vw1 * MTU_CNT_CENTER_VAL));
 }
 
 /***********************************************************************************************************************
