@@ -155,9 +155,9 @@ bool User_MA730_SetZeroPosition(uint16_t angle)
 	uint8_t high;
 
 	/* The Z registers store the complementary angle. */
-	zero = (uint16_t)(0U - angle);
-	low = (uint8_t)zero;
-	high = (uint8_t)(zero >> 8);
+	zero    = (uint16_t)(0U - angle);
+	low     = (uint8_t)zero;
+	high    = (uint8_t)(zero >> 8);
 
 	if (User_MA730_ReadRegister(MA730_REG_ZERO_LOW) != low)
 	{
