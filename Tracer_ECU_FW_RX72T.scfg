@@ -422,85 +422,85 @@
     </tool>
     <tool id="Pins" version="1.0.1.0">
         <pinItem allocation="2" comments="" direction="None" id="EMLE" isUsedBySoftware="true" locked="false" operationMode="" status="0"/>
-        <pinItem allocation="11" comments="" direction="None" id="XTAL" isUsedBySoftware="true" locked="false" operationMode="" status="0"/>
-        <pinItem allocation="64" comments="" direction="None" id="IRQ15" isUsedBySoftware="true" locked="false" operationMode="" status="0"/>
-        <pinItem allocation="33" comments="" direction="O" id="PB2" isUsedBySoftware="true" locked="false" operationMode="" status="0"/>
-        <pinItem allocation="30" comments="" direction="O" id="PB4" isUsedBySoftware="true" locked="false" operationMode="" status="0"/>
-        <pinItem allocation="100" comments="" direction="None" id="IRQ0" isUsedBySoftware="true" locked="false" operationMode="" status="0"/>
-        <pinItem allocation="7" comments="" direction="None" id="IRQ4" isUsedBySoftware="true" locked="false" operationMode="" status="0"/>
-        <pinItem allocation="57" comments="" direction="None" id="IRQ5" isUsedBySoftware="true" locked="false" operationMode="" status="0"/>
-        <pinItem allocation="32" comments="" direction="None" id="RSPCKA" isUsedBySoftware="true" locked="false" operationMode="" status="0"/>
-        <pinItem allocation="40" comments="" direction="None" id="SSCL11" isUsedBySoftware="true" locked="false" operationMode="" status="0"/>
-        <pinItem allocation="19" comments="" direction="None" id="TMS" isUsedBySoftware="true" locked="false" operationMode="" status="0"/>
         <pinItem allocation="56" comments="" direction="None" id="MTIOC3B" isUsedBySoftware="true" locked="false" operationMode="" status="0"/>
+        <pinItem allocation="11" comments="" direction="None" id="XTAL" isUsedBySoftware="true" locked="false" operationMode="" status="0"/>
+        <pinItem allocation="36" comments="" direction="None" id="MISOA" isUsedBySoftware="true" locked="false" operationMode="" status="0"/>
         <pinItem allocation="67" comments="" direction="None" id="SMISO12" isUsedBySoftware="true" locked="false" operationMode="" status="0"/>
+        <pinItem allocation="13" comments="" direction="None" id="EXTAL" isUsedBySoftware="true" locked="false" operationMode="" status="0"/>
         <pinItem allocation="85" comments="" direction="None" id="AN100" isUsedBySoftware="true" locked="false" operationMode="" status="0"/>
         <pinItem allocation="84" comments="" direction="None" id="AN101" isUsedBySoftware="true" locked="false" operationMode="" status="0"/>
         <pinItem allocation="98" comments="" direction="None" id="RXD6" isUsedBySoftware="true" locked="false" operationMode="" status="0"/>
         <pinItem allocation="83" comments="" direction="None" id="AN102" isUsedBySoftware="true" locked="false" operationMode="" status="0"/>
         <pinItem allocation="55" comments="" direction="None" id="MTIOC4A" isUsedBySoftware="true" locked="false" operationMode="" status="0"/>
         <pinItem allocation="54" comments="" direction="None" id="MTIOC4B" isUsedBySoftware="true" locked="false" operationMode="" status="0"/>
+        <pinItem allocation="66" comments="" direction="None" id="SMOSI12" isUsedBySoftware="true" locked="false" operationMode="" status="0"/>
+        <pinItem allocation="53" comments="" direction="O" id="P74" isUsedBySoftware="true" locked="false" operationMode="" status="0"/>
+        <pinItem allocation="51" comments="" direction="O" id="P76" isUsedBySoftware="true" locked="false" operationMode="" status="0"/>
+        <pinItem allocation="52" comments="" direction="O" id="P75" isUsedBySoftware="true" locked="false" operationMode="" status="0"/>
         <pinItem allocation="69" comments="" direction="None" id="AN216" isUsedBySoftware="true" locked="false" operationMode="" status="0"/>
         <pinItem allocation="91" comments="" direction="None" id="PGAVSS0" isUsedBySoftware="true" locked="false" operationMode="" status="0"/>
         <pinItem allocation="68" comments="" direction="None" id="AN217" isUsedBySoftware="true" locked="false" operationMode="" status="0"/>
         <pinItem allocation="86" comments="" direction="None" id="PGAVSS1" isUsedBySoftware="true" locked="false" operationMode="" status="0"/>
         <pinItem allocation="71" comments="" direction="None" id="AN210" isUsedBySoftware="true" locked="false" operationMode="" status="0"/>
         <pinItem allocation="70" comments="" direction="None" id="AN211" isUsedBySoftware="true" locked="false" operationMode="" status="0"/>
+        <pinItem allocation="38" comments="" direction="None" id="SSLA0" isUsedBySoftware="true" locked="false" operationMode="" status="0"/>
         <pinItem allocation="27" comments="" direction="None" id="GTIOC2A" isUsedBySoftware="true" locked="false" operationMode="" status="0"/>
+        <pinItem allocation="39" comments="" direction="None" id="SSLA1" isUsedBySoftware="true" locked="false" operationMode="" status="0"/>
+        <pinItem allocation="17" comments="" direction="None" id="SSLA2" isUsedBySoftware="true" locked="false" operationMode="" status="0"/>
+        <pinItem allocation="16" comments="" direction="None" id="SSLA3" isUsedBySoftware="false" locked="false" operationMode="" status="0"/>
+        <pinItem allocation="64" comments="" direction="None" id="IRQ15" isUsedBySoftware="true" locked="false" operationMode="" status="0"/>
         <pinItem allocation="26" comments="" direction="None" id="GTIOC1B" isUsedBySoftware="true" locked="false" operationMode="" status="0"/>
         <pinItem allocation="90" comments="" direction="None" id="AN000" isUsedBySoftware="true" locked="false" operationMode="" status="0"/>
         <pinItem allocation="25" comments="" direction="None" id="GTIOC1A" isUsedBySoftware="true" locked="false" operationMode="" status="0"/>
         <pinItem allocation="89" comments="" direction="None" id="AN001" isUsedBySoftware="true" locked="false" operationMode="" status="0"/>
         <pinItem allocation="88" comments="" direction="None" id="AN002" isUsedBySoftware="true" locked="false" operationMode="" status="0"/>
+        <pinItem allocation="18" comments="" direction="None" id="TRST#" isUsedBySoftware="true" locked="false" operationMode="" status="0"/>
         <pinItem allocation="99" comments="" direction="None" id="GTIOC3B" isUsedBySoftware="true" locked="false" operationMode="" status="0"/>
         <pinItem allocation="1" comments="" direction="None" id="GTIOC3A" isUsedBySoftware="true" locked="false" operationMode="" status="0"/>
+        <pinItem allocation="43" comments="" direction="O" id="P96" isUsedBySoftware="true" locked="false" operationMode="" status="0"/>
         <pinItem allocation="28" comments="" direction="None" id="GTIOC2B" isUsedBySoftware="true" locked="false" operationMode="" status="0"/>
+        <pinItem allocation="46" comments="" direction="None" id="MTIOC7A" isUsedBySoftware="true" locked="false" operationMode="" status="0"/>
+        <pinItem allocation="33" comments="" direction="O" id="PB2" isUsedBySoftware="true" locked="false" operationMode="" status="0"/>
+        <pinItem allocation="47" comments="" direction="None" id="MTIOC7B" isUsedBySoftware="true" locked="false" operationMode="" status="0"/>
         <pinItem allocation="58" comments="" direction="None" id="MTCLKA" isUsedBySoftware="true" locked="false" operationMode="" status="0"/>
+        <pinItem allocation="49" comments="" direction="None" id="MTIOC7C" isUsedBySoftware="true" locked="false" operationMode="" status="0"/>
+        <pinItem allocation="30" comments="" direction="O" id="PB4" isUsedBySoftware="true" locked="false" operationMode="" status="0"/>
         <pinItem allocation="59" comments="" direction="None" id="MTCLKB" isUsedBySoftware="true" locked="false" operationMode="" status="0"/>
+        <pinItem allocation="50" comments="" direction="None" id="MTIOC7D" isUsedBySoftware="true" locked="false" operationMode="" status="0"/>
+        <pinItem allocation="10" comments="" direction="None" id="RES#" isUsedBySoftware="false" locked="false" operationMode="" status="0"/>
         <pinItem allocation="8" comments="" direction="None" id="MTCLKC" isUsedBySoftware="true" locked="false" operationMode="" status="0"/>
         <pinItem allocation="9" comments="" direction="None" id="MTCLKD" isUsedBySoftware="true" locked="false" operationMode="" status="0"/>
+        <pinItem allocation="65" comments="" direction="I" id="P24" isUsedBySoftware="true" locked="false" operationMode="" status="0"/>
         <pinItem allocation="6" comments="" direction="None" id="MD" isUsedBySoftware="false" locked="false" operationMode="" status="0"/>
         <pinItem allocation="61" comments="" direction="None" id="MTIOC0A" isUsedBySoftware="true" locked="false" operationMode="" status="0"/>
         <pinItem allocation="34" comments="" direction="None" id="MTIOC0C" isUsedBySoftware="true" locked="false" operationMode="" status="0"/>
+        <pinItem allocation="35" comments="" direction="None" id="MOSIA" isUsedBySoftware="true" locked="false" operationMode="" status="0"/>
+        <pinItem allocation="63" comments="" direction="I" id="P30" isUsedBySoftware="true" locked="false" operationMode="" status="0"/>
+        <pinItem allocation="24" comments="" direction="None" id="GTIOC0B" isUsedBySoftware="true" locked="false" operationMode="" status="0"/>
+        <pinItem allocation="23" comments="" direction="None" id="GTIOC0A" isUsedBySoftware="true" locked="false" operationMode="" status="0"/>
+        <pinItem allocation="21" comments="" direction="None" id="TCK" isUsedBySoftware="true" locked="false" operationMode="" status="0"/>
+        <pinItem allocation="4" comments="" direction="None" id="MTIOC9A" isUsedBySoftware="true" locked="false" operationMode="" status="0"/>
+        <pinItem allocation="100" comments="" direction="None" id="IRQ0" isUsedBySoftware="true" locked="false" operationMode="" status="0"/>
+        <pinItem allocation="7" comments="" direction="None" id="IRQ4" isUsedBySoftware="true" locked="false" operationMode="" status="0"/>
+        <pinItem allocation="57" comments="" direction="None" id="IRQ5" isUsedBySoftware="true" locked="false" operationMode="" status="0"/>
         <pinItem allocation="78" comments="" direction="None" id="AN203" isUsedBySoftware="true" locked="false" operationMode="" status="0"/>
         <pinItem allocation="97" comments="" direction="None" id="TXD6" isUsedBySoftware="true" locked="false" operationMode="" status="0"/>
         <pinItem allocation="77" comments="" direction="None" id="AN206" isUsedBySoftware="true" locked="false" operationMode="" status="0"/>
         <pinItem allocation="76" comments="" direction="None" id="AN207" isUsedBySoftware="true" locked="false" operationMode="" status="0"/>
         <pinItem allocation="75" comments="" direction="None" id="AN208" isUsedBySoftware="true" locked="false" operationMode="" status="0"/>
         <pinItem allocation="74" comments="" direction="None" id="AN209" isUsedBySoftware="true" locked="false" operationMode="" status="0"/>
+        <pinItem allocation="20" comments="" direction="None" id="TDI" isUsedBySoftware="true" locked="false" operationMode="" status="0"/>
         <pinItem allocation="81" comments="" direction="None" id="AN200" isUsedBySoftware="true" locked="false" operationMode="" status="0"/>
         <pinItem allocation="80" comments="" direction="None" id="AN201" isUsedBySoftware="true" locked="false" operationMode="" status="0"/>
+        <pinItem allocation="22" comments="" direction="None" id="TDO" isUsedBySoftware="true" locked="false" operationMode="" status="0"/>
         <pinItem allocation="79" comments="" direction="None" id="AN202" isUsedBySoftware="true" locked="false" operationMode="" status="0"/>
-        <pinItem allocation="36" comments="" direction="None" id="MISOA" isUsedBySoftware="true" locked="false" operationMode="" status="0"/>
-        <pinItem allocation="13" comments="" direction="None" id="EXTAL" isUsedBySoftware="true" locked="false" operationMode="" status="0"/>
-        <pinItem allocation="38" comments="" direction="None" id="SSLA0" isUsedBySoftware="true" locked="false" operationMode="" status="0"/>
-        <pinItem allocation="39" comments="" direction="None" id="SSLA1" isUsedBySoftware="true" locked="false" operationMode="" status="0"/>
-        <pinItem allocation="17" comments="" direction="None" id="SSLA2" isUsedBySoftware="true" locked="false" operationMode="" status="0"/>
-        <pinItem allocation="16" comments="" direction="None" id="SSLA3" isUsedBySoftware="false" locked="false" operationMode="" status="0"/>
-        <pinItem allocation="18" comments="" direction="None" id="TRST#" isUsedBySoftware="true" locked="false" operationMode="" status="0"/>
-        <pinItem allocation="46" comments="" direction="None" id="MTIOC7A" isUsedBySoftware="true" locked="false" operationMode="" status="0"/>
-        <pinItem allocation="47" comments="" direction="None" id="MTIOC7B" isUsedBySoftware="true" locked="false" operationMode="" status="0"/>
-        <pinItem allocation="49" comments="" direction="None" id="MTIOC7C" isUsedBySoftware="true" locked="false" operationMode="" status="0"/>
-        <pinItem allocation="50" comments="" direction="None" id="MTIOC7D" isUsedBySoftware="true" locked="false" operationMode="" status="0"/>
-        <pinItem allocation="65" comments="" direction="I" id="P24" isUsedBySoftware="true" locked="false" operationMode="" status="0"/>
-        <pinItem allocation="63" comments="" direction="I" id="P30" isUsedBySoftware="true" locked="false" operationMode="" status="0"/>
-        <pinItem allocation="24" comments="" direction="None" id="GTIOC0B" isUsedBySoftware="true" locked="false" operationMode="" status="0"/>
-        <pinItem allocation="23" comments="" direction="None" id="GTIOC0A" isUsedBySoftware="true" locked="false" operationMode="" status="0"/>
-        <pinItem allocation="4" comments="" direction="None" id="MTIOC9A" isUsedBySoftware="true" locked="false" operationMode="" status="0"/>
         <pinItem allocation="45" comments="" direction="None" id="MTIOC6B" isUsedBySoftware="true" locked="false" operationMode="" status="0"/>
         <pinItem allocation="48" comments="" direction="None" id="MTIOC6D" isUsedBySoftware="true" locked="false" operationMode="" status="0"/>
-        <pinItem allocation="66" comments="" direction="None" id="SMOSI12" isUsedBySoftware="true" locked="false" operationMode="" status="0"/>
-        <pinItem allocation="53" comments="" direction="O" id="P74" isUsedBySoftware="true" locked="false" operationMode="" status="0"/>
-        <pinItem allocation="51" comments="" direction="O" id="P76" isUsedBySoftware="true" locked="false" operationMode="" status="0"/>
-        <pinItem allocation="52" comments="" direction="O" id="P75" isUsedBySoftware="true" locked="false" operationMode="" status="0"/>
-        <pinItem allocation="43" comments="" direction="O" id="P96" isUsedBySoftware="true" locked="false" operationMode="" status="0"/>
-        <pinItem allocation="10" comments="" direction="None" id="RES#" isUsedBySoftware="false" locked="false" operationMode="" status="0"/>
-        <pinItem allocation="35" comments="" direction="None" id="MOSIA" isUsedBySoftware="true" locked="false" operationMode="" status="0"/>
-        <pinItem allocation="21" comments="" direction="None" id="TCK" isUsedBySoftware="true" locked="false" operationMode="" status="0"/>
-        <pinItem allocation="20" comments="" direction="None" id="TDI" isUsedBySoftware="true" locked="false" operationMode="" status="0"/>
-        <pinItem allocation="22" comments="" direction="None" id="TDO" isUsedBySoftware="true" locked="false" operationMode="" status="0"/>
         <pinItem allocation="96" comments="" direction="None" id="SCK12" isUsedBySoftware="true" locked="false" operationMode="" status="0"/>
+        <pinItem allocation="32" comments="" direction="None" id="RSPCKA" isUsedBySoftware="true" locked="false" operationMode="" status="0"/>
         <pinItem allocation="41" comments="" direction="None" id="SSDA11" isUsedBySoftware="true" locked="false" operationMode="" status="0"/>
+        <pinItem allocation="40" comments="" direction="None" id="SSCL11" isUsedBySoftware="true" locked="false" operationMode="" status="0"/>
+        <pinItem allocation="19" comments="" direction="None" id="TMS" isUsedBySoftware="true" locked="false" operationMode="" status="0"/>
     </tool>
     <tool id="Summary" version="1.0.0.0">
         <option id="com.renesas.smc.code.path" value="src\smc_gen"/>
@@ -1468,70 +1468,6 @@
                         <item enabled="true" id="Cmppwm3"/>
                     </option>
                 </context>
-            </allocator>
-            <source description="コード生成に対応したコンポーネントは、設定に応じた周辺ドライバのコードを小さなコードサイズで出力します。" display="コード生成" id="com.renesas.smc.tools.swcomponent.codegenerator.source"/>
-        </configuration>
-        <configuration apiMode="FULL_API" id="68f67762-04b6-472b-8385-020de4b5de4b" inuse="true" name="Config_WDT">
-            <allocatable id="WDT">
-                <osocket id="OFS0Byte" value="true"/>
-                <isocket id="PCLKBClock" selection="Clock.tool_clock_pclkb" value="5.0E7"/>
-                <option enabled="true" id="StartMdSel" selection="RegMd">
-                    <item id="RegMd" input="" vlaue="0"/>
-                    <item id="AutoMd" input="" vlaue="0"/>
-                </option>
-                <option enabled="true" id="ClkDiv" selection="128">
-                    <item id="4" input="" vlaue="0"/>
-                    <item id="64" input="" vlaue="0"/>
-                    <item id="128" input="" vlaue="0"/>
-                    <item id="512" input="" vlaue="0"/>
-                    <item id="2048" input="" vlaue="0"/>
-                    <item id="8192" input="" vlaue="0"/>
-                </option>
-                <option enabled="true" id="TmoutCycle" selection="16384">
-                    <item id="1024" input="" vlaue="0"/>
-                    <item id="4096" input="" vlaue="0"/>
-                    <item id="8192" input="" vlaue="0"/>
-                    <item id="16384" input="" vlaue="0"/>
-                </option>
-                <option enabled="true" id="StartPos" selection="100">
-                    <item id="25" input="" vlaue="0"/>
-                    <item id="50" input="" vlaue="0"/>
-                    <item id="75" input="" vlaue="0"/>
-                    <item id="100" input="" vlaue="0"/>
-                </option>
-                <option enabled="true" id="EndPos" selection="0">
-                    <item id="75" input="" vlaue="0"/>
-                    <item id="50" input="" vlaue="0"/>
-                    <item id="25" input="" vlaue="0"/>
-                    <item id="0" input="" vlaue="0"/>
-                </option>
-                <option enabled="true" id="ResetInterruptRequest" selection="Res">
-                    <item id="NmiInt" input="" vlaue="0"/>
-                    <item id="Int" input="" vlaue="0"/>
-                    <item id="Res" input="" vlaue="0"/>
-                </option>
-                <option enabled="false" id="IntPriority" selection="Level15">
-                    <item id="Level0" input="" vlaue="0"/>
-                    <item id="Level1" input="" vlaue="0"/>
-                    <item id="Level2" input="" vlaue="0"/>
-                    <item id="Level3" input="" vlaue="0"/>
-                    <item id="Level4" input="" vlaue="0"/>
-                    <item id="Level5" input="" vlaue="0"/>
-                    <item id="Level6" input="" vlaue="0"/>
-                    <item id="Level7" input="" vlaue="0"/>
-                    <item id="Level8" input="" vlaue="0"/>
-                    <item id="Level9" input="" vlaue="0"/>
-                    <item id="Level10" input="" vlaue="0"/>
-                    <item id="Level11" input="" vlaue="0"/>
-                    <item id="Level12" input="" vlaue="0"/>
-                    <item id="Level13" input="" vlaue="0"/>
-                    <item id="Level14" input="" vlaue="0"/>
-                    <item id="Level15" input="" vlaue="0"/>
-                </option>
-            </allocatable>
-            <component description="このソフトウェアコンポーネントは、ウォッチドッグタイマ（WDT）及び独立ウォッチドッグタイマ（IWDT）の構成を提供します。" detailDescription="" display="ウォッチドッグタイマ" id="com.renesas.smc.tools.swcomponent.codegenerator.wdtiwdt" version="1.11.0"/>
-            <allocator channelLevel0="" channelLevel1="" channelLevel2="" channelLevel3="" channelLevel4="" channelLevel5="" description="ウォッチドッグタイマ" display="WDT" id="com.renesas.smc.swc.cg.wdtiwdt.rx72t.wdt" type="WDT">
-                <context/>
             </allocator>
             <source description="コード生成に対応したコンポーネントは、設定に応じた周辺ドライバのコードを小さなコードサイズで出力します。" display="コード生成" id="com.renesas.smc.tools.swcomponent.codegenerator.source"/>
         </configuration>

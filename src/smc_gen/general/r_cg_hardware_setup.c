@@ -23,7 +23,6 @@ Includes
 #include "r_cg_macrodriver.h"
 #include "Config_MTU3_MTU4.h"
 #include "Config_MTU6_MTU7.h"
-#include "Config_WDT.h"
 #include "Config_PORT.h"
 #include "Config_MTU1.h"
 #include "Config_MTU2.h"
@@ -99,7 +98,6 @@ void R_Systeminit(void)
     R_Config_PORT_Create();
     R_Config_MTU3_MTU4_Create();
     R_Config_MTU6_MTU7_Create();
-    R_Config_WDT_Create();
     R_Config_MTU1_Create();
     R_Config_MTU2_Create();
     R_Config_ICU_Create();

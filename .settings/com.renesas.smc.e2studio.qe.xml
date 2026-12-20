@@ -118,7 +118,6 @@
         <Setting id="Config_GPT3" value="CG"/>
         <Setting id="Config_RSPI0" value="CG"/>
         <Setting id="Config_MTU9" value="CG"/>
-        <Setting id="Config_WDT" value="CG"/>
         <Setting id="Config_S12AD0" value="CG"/>
         <Setting id="Config_S12AD1" value="CG"/>
         <Setting id="Config_ICU" value="CG"/>
@@ -1481,15 +1480,6 @@
             <Setting id="ExtNoiseClk" value="PCLK"/>
             <Setting id="MultiIntTcivEnable" value="UnCheck"/>
             <Setting id="TGRBValue" value="100"/>
-        </Segment>
-        <Segment component="com.renesas.smc.tools.swcomponent.codegenerator.wdtiwdt" id="Config_WDT" source="com.renesas.smc.tools.swcomponent.codegenerator.source">
-            <Setting id="EndPos" value="0"/>
-            <Setting id="TmoutCycle" value="16384"/>
-            <Setting id="StartPos" value="100"/>
-            <Setting id="ResetInterruptRequest" value="Res"/>
-            <Setting id="ClkDiv" value="128"/>
-            <Setting id="StartMdSel" value="RegMd"/>
-            <Setting id="IntPriority" value="Level15"/>
         </Segment>
         <Segment component="com.renesas.smc.tools.swcomponent.codegenerator.singlescanmode" id="Config_S12AD0" source="com.renesas.smc.tools.swcomponent.codegenerator.source">
             <Setting id="AmpPath0" value="Px-Px"/>

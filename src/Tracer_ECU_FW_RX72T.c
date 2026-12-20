@@ -26,7 +26,6 @@
 #include "Config_S12AD0.h"
 #include "Config_S12AD1.h"
 #include "Config_S12AD2.h"
-#include "Config_WDT.h"
 #include "Config_GPT0.h"
 #include "Config_GPT1.h"
 #include "Config_GPT2.h"
@@ -55,7 +54,6 @@ void main(void)
     R_Config_S12AD0_Create();
     R_Config_S12AD1_Create();
     R_Config_S12AD2_Create();
-    R_Config_WDT_Create();
     R_Config_GPT0_Create();
     R_Config_GPT1_Create();
     R_Config_GPT2_Create();
@@ -82,6 +80,6 @@ void main(void)
 
     while(1)
     {
-        R_Config_WDT_Restart();
+
     }
 }
