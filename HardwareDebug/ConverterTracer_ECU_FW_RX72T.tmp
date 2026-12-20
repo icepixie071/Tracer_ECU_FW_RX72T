@@ -1,8 +1,0 @@
--MAKEUD="C:\UserWorkSpace\WorkSpace\e2studio_projects\Tracer_ECU_FW_RX72T\HardwareDebug\\Tracer_ECU_FW_RX72T_c.ud" 
--input="Tracer_ECU_FW_RX72T.abs" 
--form=stype 
--output="Tracer_ECU_FW_RX72T.mot" 
--byte_count=10 
--nologo 
--nomessage 
--exit

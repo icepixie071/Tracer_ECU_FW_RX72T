@@ -1,7 +1,0 @@
--MAKEUD_LBG="C:\UserWorkSpace\WorkSpace\e2studio_projects\Tracer_ECU_FW_RX72T\HardwareDebug\\Tracer_ECU_FW_RX72T_lbg.ud" 
--isa=rxv3 
--fpu 
--lang=c99 
--head=runtime,math,mathf,stdio,stdlib,string,new 
--output="Tracer_ECU_FW_RX72T.lib" 
--nologo
