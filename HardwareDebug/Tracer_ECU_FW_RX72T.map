@@ -1,4 +1,4 @@
-Renesas Optimizing Linker (W3.08.00 )             10-Dec-2026 00:31:56
+Renesas Optimizing Linker (W3.08.00 )             18-Dec-2026 01:39:58
 
 *** Options ***
 
@@ -147,7 +147,7 @@ W_2
 L
                                   fff80c98  fff80d38        a1   4
 P
-                                  fff80d39  fff85fff      52c7   1
+                                  fff80d39  fff86007      52cf   1
 EXCEPTVECT
                                   ffffff80  fffffffb        7c   4
 RESETVECT
@@ -1295,277 +1295,277 @@ FILE=.\src\user\User_MA730.obj
   _User_MA730_SetZeroPosition
                                   fff83916        3c   func ,g         * 
 FILE=.\src\user\User_MotorCtrl.obj
-                                  fff83952  fff84138       7e7
+                                  fff83952  fff84140       7ef
   _User_Motor_Ctrl
                                   fff83952        11   func ,g         * 
   _User_Init_Motor_Ctrl
-                                  fff83963        41   func ,g         * 
+                                  fff83963        49   func ,g         * 
   _User_SetADCAmpOffset
-                                  fff839a4       108   func ,g         * 
+                                  fff839ac       108   func ,g         * 
   _User_Motor_Ctrl_Current
-                                  fff83aac       55d   func ,g         * 
+                                  fff83ab4       55d   func ,g         * 
   _User_Motor_Ctrl_Speed
-                                  fff84009        ba   func ,g         * 
+                                  fff84011        ba   func ,g         * 
   _User_3rd_Harmonic_Add
-                                  fff840c3        76   func ,g         * 
+                                  fff840cb        76   func ,g         * 
 FILE=.\src\user\User_RTT.obj
-                                  fff84139  fff842ed       1b5
+                                  fff84141  fff842f5       1b5
   _User_RTT_Init
-                                  fff84139        85   func ,g         * 
+                                  fff84141        85   func ,g         * 
   _User_RTT_Write
-                                  fff841be         8   func ,g         * 
+                                  fff841c6         8   func ,g         * 
   _User_RTT_WriteChannel
-                                  fff841c6        6f   func ,l         * 
+                                  fff841ce        6f   func ,l         * 
   _User_RTT_WriteString
-                                  fff84235        28   func ,g         * 
+                                  fff8423d        28   func ,g         * 
   _User_RTT_PutChar
-                                  fff8425d         e   func ,g         * 
+                                  fff84265         e   func ,g         * 
   _User_RTT_Printf
-                                  fff8426b        39   func ,g         * 
+                                  fff84273        39   func ,g         * 
   _User_RTT_ScopeWrite
-                                  fff842a4        41   func ,g         * 
+                                  fff842ac        41   func ,g         * 
   _User_RTT_ScopeGetDropped
-                                  fff842e5         9   func ,g         * 
+                                  fff842ed         9   func ,g         * 
 FILE=cosf
-                                  fff842ee  fff8431b        2e
+                                  fff842f6  fff84323        2e
   _cosf
-                                  fff842ee        2e   func ,g         * 
+                                  fff842f6        2e   func ,g         * 
   _cos
-                                  fff842ee         0   func ,g         * 
+                                  fff842f6         0   func ,g         * 
   _cosl
-                                  fff842ee         0   func ,g         * 
+                                  fff842f6         0   func ,g         * 
 FILE=sinf
-                                  fff8431c  fff84356        3b
+                                  fff84324  fff8435e        3b
   _sinf
-                                  fff8431c        3b   func ,g         * 
+                                  fff84324        3b   func ,g         * 
   _sin
-                                  fff8431c         0   func ,g         * 
+                                  fff84324         0   func ,g         * 
   _sinl
-                                  fff8431c         0   func ,g         * 
+                                  fff84324         0   func ,g         * 
 FILE=fmodf
-                                  fff84357  fff84385        2f
+                                  fff8435f  fff8438d        2f
   _fmodf
-                                  fff84357        2f   func ,g         * 
+                                  fff8435f        2f   func ,g         * 
   _fmod
-                                  fff84357         0   func ,g         * 
+                                  fff8435f         0   func ,g         * 
   _fmodl
-                                  fff84357         0   func ,g         * 
+                                  fff8435f         0   func ,g         * 
 FILE=freopen
-                                  fff84386  fff843b2        2d
+                                  fff8438e  fff843ba        2d
   _freopen
-                                  fff84386        2d   func ,g         * 
+                                  fff8438e        2d   func ,g         * 
 FILE=fclose
-                                  fff843b3  fff84406        54
+                                  fff843bb  fff8440e        54
   _fclose
-                                  fff843b3        54   func ,g         * 
+                                  fff843bb        54   func ,g         * 
 FILE=vsnprintf
-                                  fff84407  fff8445f        59
+                                  fff8440f  fff84467        59
   _prout
-                                  fff84407        27   func ,l         * 
+                                  fff8440f        27   func ,l         * 
   _vsnprintf
-                                  fff8442e        32   func ,g         * 
+                                  fff84436        32   func ,g         * 
 FILE=__COM_DIV64u
-                                  fff84460  fff844f8        99
+                                  fff84468  fff84500        99
   __COM_DIV64u
-                                  fff84460         0   none ,g         * 
+                                  fff84468         0   none ,g         * 
   _Loop_Init
-                                  fff8446a         0   none ,l         * 
-  _Loop
                                   fff84472         0   none ,l         * 
-  _DivStart
-                                  fff8447e         0   none ,l         * 
-  _Success
-                                  fff8448c         0   none ,l         * 
-  _DivEnd
-                                  fff84498         0   none ,l         * 
-  IXI6DIV
-                                  fff8449d         0   none ,l         * 
-  IXI4DIV
-                                  fff844af         0   none ,l         * 
-  IXI2DIV
-                                  fff844bf         0   none ,l         * 
-  I8I2DIV
-                                  fff844c7         0   none ,l         * 
-  I4I2DIV
-                                  fff844f5         0   none ,l         * 
-  _i8divU_End
-                                  fff844f8         0   none ,l         * 
-FILE=__initsct
-                                  fff844f9  fff84542        4a
-  __INITSCT
-                                  fff844f9         0   none ,g         * 
-  loop1
-                                  fff8450b         0   none ,l         * 
-  next_loop1
-                                  fff84519         0   none ,l         * 
-  loop3
-                                  fff8452b         0   none ,l         * 
-  next_loop3
-                                  fff8453c         0   none ,l         * 
-FILE=_i_fmds
-                                  fff84543  fff84610        ce
-  __in_fmods
-                                  fff84543        ce   func ,g         * 
-FILE=sincosfsub
-                                  fff84611  fff846f6        e6
-  ___poly_sinf
-                                  fff84611        31   func ,g         * 
-  ___poly_cosf
-                                  fff84642        28   func ,g         * 
-  _poly_cosfn
-                                  fff8466a         7   func ,l         * 
-  _poly_sinfn
-                                  fff84671         5   func ,l         * 
-  _sincosf_special
-                                  fff84676        31   func ,l         * 
-  ___internal_sincosf
-                                  fff846a7        50   func ,g         * 
-FILE=fflush
-                                  fff846f7  fff84778        82
-  _fflush
-                                  fff846f7        82   func ,g         * 
-FILE=xfoprep
-                                  fff84779  fff8484a        d2
-  __Foprep
-                                  fff84779        d2   func ,g         * 
-FILE=xfofind
-                                  fff8484b  fff848d7        8d
-  __Fofind
-                                  fff8484b        44   func ,g         * 
-  __Fofree
-                                  fff8488f        49   func ,g         * 
-FILE=xprintf
-                                  fff848d8  fff84b27       250
-  __Printf
-                                  fff848d8       250   func ,g         * 
-FILE=free
-                                  fff84b28  fff84ba9        82
-  _free
-                                  fff84b28        82   func ,g         * 
-FILE=nanfval
-                                  fff84baa  fff84bb0         7
-  ___nanf_value
-                                  fff84baa         7   func ,g         * 
-FILE=xputfld
-                                  fff84bb1  fff85012       462
-  __Putfld
-                                  fff84bb1       462   func ,g         * 
-FILE=xfopen
-                                  fff85013  fff85042        30
-  __Fopen
-                                  fff85013        30   func ,g         * 
-FILE=xvacopy
-                                  fff85043  fff85045         3
-  __Vacopy
-                                  fff85043         3   func ,g         * 
-FILE=xputtxt
-                                  fff85046  fff8529d       258
-  __Puttxt
-                                  fff85046       258   func ,g         * 
-FILE=strchr
-                                  fff8529e  fff852b0        13
-  _strchr
-                                  fff8529e        13   func ,g         * 
-FILE=xctype
-                                  fff852b1  fff852c6        16
-  __Getpctype
-                                  fff852b1        16   func ,g         * 
-FILE=malloc
-                                  fff852c7  fff853a1        db
-  _findmem
-                                  fff852c7        79   func ,l         * 
-  _malloc
-                                  fff85340        62   func ,g         * 
-FILE=xldtob
-                                  fff853a2  fff85778       3d7
-  __Ldtob
-                                  fff853a2       3d7   func ,g         * 
-FILE=xputstr
-                                  fff85779  fff85854        dc
-  __Putstr
-                                  fff85779        dc   func ,g         * 
-FILE=xlitob
-                                  fff85855  fff8595e       10a
-  __Litob
-                                  fff85855       10a   func ,g         * 
-FILE=xgetmem
-                                  fff8595f  fff85979        1b
-  __Getmem
-                                  fff8595f        1b   func ,g         * 
-FILE=xgenld
-                                  fff8597a  fff85c02       289
-  __Genld
-                                  fff8597a       289   func ,g         * 
-FILE=xwctomb
-                                  fff85c03  fff85d46       144
-  __Wctombx
-                                  fff85c03       100   func ,g         * 
-  __Wctomb
-                                  fff85d03        44   func ,g         * 
-FILE=xstate
-                                  fff85d47  fff85d78        32
-  __Getmbcurmax
-                                  fff85d47        16   func ,g         * 
-  __Getpmbstate
-                                  fff85d5d        1c   func ,g         * 
-FILE=xldscale
-                                  fff85d79  fff85d7c         4
-  __LDscale
-                                  fff85d79         4   func ,g         * 
-FILE=xldunsca
-                                  fff85d7d  fff85d80         4
-  __LDunscale
-                                  fff85d7d         4   func ,g         * 
-FILE=__COM_MOD64u
-                                  fff85d81  fff85e07        87
-  __COM_MOD64u
-                                  fff85d81         0   none ,g         * 
-  _Loop_Init
-                                  fff85d8b         0   none ,l         * 
   _Loop
-                                  fff85d8f         0   none ,l         * 
+                                  fff8447a         0   none ,l         * 
   _DivStart
-                                  fff85d9b         0   none ,l         * 
+                                  fff84486         0   none ,l         * 
   _Success
-                                  fff85da9         0   none ,l         * 
+                                  fff84494         0   none ,l         * 
   _DivEnd
-                                  fff85db1         0   none ,l         * 
+                                  fff844a0         0   none ,l         * 
   IXI6DIV
-                                  fff85db2         0   none ,l         * 
+                                  fff844a5         0   none ,l         * 
   IXI4DIV
-                                  fff85dc4         0   none ,l         * 
+                                  fff844b7         0   none ,l         * 
   IXI2DIV
-                                  fff85dd4         0   none ,l         * 
+                                  fff844c7         0   none ,l         * 
   I8I2DIV
-                                  fff85ddc         0   none ,l         * 
+                                  fff844cf         0   none ,l         * 
   I4I2DIV
-                                  fff85dfc         0   none ,l         * 
+                                  fff844fd         0   none ,l         * 
+  _i8divU_End
+                                  fff84500         0   none ,l         * 
+FILE=__initsct
+                                  fff84501  fff8454a        4a
+  __INITSCT
+                                  fff84501         0   none ,g         * 
+  loop1
+                                  fff84513         0   none ,l         * 
+  next_loop1
+                                  fff84521         0   none ,l         * 
+  loop3
+                                  fff84533         0   none ,l         * 
+  next_loop3
+                                  fff84544         0   none ,l         * 
+FILE=_i_fmds
+                                  fff8454b  fff84618        ce
+  __in_fmods
+                                  fff8454b        ce   func ,g         * 
+FILE=sincosfsub
+                                  fff84619  fff846fe        e6
+  ___poly_sinf
+                                  fff84619        31   func ,g         * 
+  ___poly_cosf
+                                  fff8464a        28   func ,g         * 
+  _poly_cosfn
+                                  fff84672         7   func ,l         * 
+  _poly_sinfn
+                                  fff84679         5   func ,l         * 
+  _sincosf_special
+                                  fff8467e        31   func ,l         * 
+  ___internal_sincosf
+                                  fff846af        50   func ,g         * 
+FILE=fflush
+                                  fff846ff  fff84780        82
+  _fflush
+                                  fff846ff        82   func ,g         * 
+FILE=xfoprep
+                                  fff84781  fff84852        d2
+  __Foprep
+                                  fff84781        d2   func ,g         * 
+FILE=xfofind
+                                  fff84853  fff848df        8d
+  __Fofind
+                                  fff84853        44   func ,g         * 
+  __Fofree
+                                  fff84897        49   func ,g         * 
+FILE=xprintf
+                                  fff848e0  fff84b2f       250
+  __Printf
+                                  fff848e0       250   func ,g         * 
+FILE=free
+                                  fff84b30  fff84bb1        82
+  _free
+                                  fff84b30        82   func ,g         * 
+FILE=nanfval
+                                  fff84bb2  fff84bb8         7
+  ___nanf_value
+                                  fff84bb2         7   func ,g         * 
+FILE=xputfld
+                                  fff84bb9  fff8501a       462
+  __Putfld
+                                  fff84bb9       462   func ,g         * 
+FILE=xfopen
+                                  fff8501b  fff8504a        30
+  __Fopen
+                                  fff8501b        30   func ,g         * 
+FILE=xvacopy
+                                  fff8504b  fff8504d         3
+  __Vacopy
+                                  fff8504b         3   func ,g         * 
+FILE=xputtxt
+                                  fff8504e  fff852a5       258
+  __Puttxt
+                                  fff8504e       258   func ,g         * 
+FILE=strchr
+                                  fff852a6  fff852b8        13
+  _strchr
+                                  fff852a6        13   func ,g         * 
+FILE=xctype
+                                  fff852b9  fff852ce        16
+  __Getpctype
+                                  fff852b9        16   func ,g         * 
+FILE=malloc
+                                  fff852cf  fff853a9        db
+  _findmem
+                                  fff852cf        79   func ,l         * 
+  _malloc
+                                  fff85348        62   func ,g         * 
+FILE=xldtob
+                                  fff853aa  fff85780       3d7
+  __Ldtob
+                                  fff853aa       3d7   func ,g         * 
+FILE=xputstr
+                                  fff85781  fff8585c        dc
+  __Putstr
+                                  fff85781        dc   func ,g         * 
+FILE=xlitob
+                                  fff8585d  fff85966       10a
+  __Litob
+                                  fff8585d       10a   func ,g         * 
+FILE=xgetmem
+                                  fff85967  fff85981        1b
+  __Getmem
+                                  fff85967        1b   func ,g         * 
+FILE=xgenld
+                                  fff85982  fff85c0a       289
+  __Genld
+                                  fff85982       289   func ,g         * 
+FILE=xwctomb
+                                  fff85c0b  fff85d4e       144
+  __Wctombx
+                                  fff85c0b       100   func ,g         * 
+  __Wctomb
+                                  fff85d0b        44   func ,g         * 
+FILE=xstate
+                                  fff85d4f  fff85d80        32
+  __Getmbcurmax
+                                  fff85d4f        16   func ,g         * 
+  __Getpmbstate
+                                  fff85d65        1c   func ,g         * 
+FILE=xldscale
+                                  fff85d81  fff85d84         4
+  __LDscale
+                                  fff85d81         4   func ,g         * 
+FILE=xldunsca
+                                  fff85d85  fff85d88         4
+  __LDunscale
+                                  fff85d85         4   func ,g         * 
+FILE=__COM_MOD64u
+                                  fff85d89  fff85e0f        87
+  __COM_MOD64u
+                                  fff85d89         0   none ,g         * 
+  _Loop_Init
+                                  fff85d93         0   none ,l         * 
+  _Loop
+                                  fff85d97         0   none ,l         * 
+  _DivStart
+                                  fff85da3         0   none ,l         * 
+  _Success
+                                  fff85db1         0   none ,l         * 
+  _DivEnd
+                                  fff85db9         0   none ,l         * 
+  IXI6DIV
+                                  fff85dba         0   none ,l         * 
+  IXI4DIV
+                                  fff85dcc         0   none ,l         * 
+  IXI2DIV
+                                  fff85ddc         0   none ,l         * 
+  I8I2DIV
+                                  fff85de4         0   none ,l         * 
+  I4I2DIV
+                                  fff85e04         0   none ,l         * 
 FILE=_div
-                                  fff85e08  fff85e13         c
+                                  fff85e10  fff85e1b         c
   _ldiv
-                                  fff85e08         0   none ,g         * 
+                                  fff85e10         0   none ,g         * 
   _div
-                                  fff85e08         0   none ,g         * 
+                                  fff85e10         0   none ,g         * 
 FILE=localeco
-                                  fff85e14  fff85e1a         7
+                                  fff85e1c  fff85e22         7
   _localeconv
-                                  fff85e14         7   func ,g         * 
+                                  fff85e1c         7   func ,g         * 
 FILE=xwcstate
-                                  fff85e1b  fff85e36        1c
+                                  fff85e23  fff85e3e        1c
   __Getpwcstate
-                                  fff85e1b        1c   func ,g         * 
+                                  fff85e23        1c   func ,g         * 
 FILE=xfdscale
-                                  fff85e37  fff85f43       10d
+                                  fff85e3f  fff85f4b       10d
   __FDscale
-                                  fff85e37       10d   func ,g         * 
+                                  fff85e3f       10d   func ,g         * 
 FILE=xfdunsca
-                                  fff85f44  fff85f98        55
+                                  fff85f4c  fff85fa0        55
   __FDunscale
-                                  fff85f44        55   func ,g         * 
+                                  fff85f4c        55   func ,g         * 
 FILE=xfdnorm
-                                  fff85f99  fff85fff        67
+                                  fff85fa1  fff86007        67
   __FDnorm
-                                  fff85f99        67   func ,g         * 
+                                  fff85fa1        67   func ,g         * 
 
 SECTION=EXCEPTVECT
 FILE=.\src\smc_gen\r_bsp\mcu\rx72t\vecttbl.obj

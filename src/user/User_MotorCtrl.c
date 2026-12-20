@@ -165,6 +165,9 @@ void User_Init_Motor_Ctrl(void)
     /* ゲートドライバ ON */
     User_EnableGateDrive();
     (void)R_BSP_SoftwareDelay(100U, BSP_DELAY_MILLISECS);
+
+    /* Z相位置初期化 */
+    (void)User_MA730_SetZeroPosition(User_MA730_ReadAngle());
 }
 
 /***********************************************************************************************************************
