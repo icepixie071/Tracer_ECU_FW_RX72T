@@ -28,7 +28,13 @@ Global variables and functions
 
 void User_EnableGateDrive(void)
 {
+    /* Motor1 EN端子*/
     PORTB.PODR.BIT.B2 = 1U;
+
+    /* Motor1 INLx端子*/
+    PORT7.PODR.BIT.B4 = 1U;
+    PORT7.PODR.BIT.B5 = 1U;
+    PORT7.PODR.BIT.B6 = 1U;
 }
 
 /***********************************************************************************************************************
@@ -40,6 +46,12 @@ void User_EnableGateDrive(void)
 
 void User_DisableGateDrive(void)
 {
+    /* Motor1 EN端子*/
     PORTB.PODR.BIT.B2 = 0U;
+
+    /* Motor1 INLx端子*/
+    PORT7.PODR.BIT.B4 = 0U;
+    PORT7.PODR.BIT.B5 = 0U;
+    PORT7.PODR.BIT.B6 = 0U;
 }
 

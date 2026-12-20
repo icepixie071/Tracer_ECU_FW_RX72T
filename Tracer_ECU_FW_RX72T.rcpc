@@ -7,7 +7,6 @@
   </Placeholders>
   <Project Name="Tracer_ECU_FW_RX72T" Type="Application">
     <Files>
-      <Path>~$各種記録.xlsx</Path>
       <Path>各種記録.xlsx</Path>
       <Category Name="src">
         <Path>src\Tracer_ECU_FW_RX72T.c</Path>

@@ -28,13 +28,13 @@
         <Setting id="P70" value="IRQ5"/>
         <Setting id="P72" value="MTIOC4A"/>
         <Setting id="P71" value="MTIOC3B"/>
-        <Setting id="P74" value="MTIOC3D"/>
         <Setting id="P30" value="P30"/>
+        <Setting id="P74" value="P74"/>
         <Setting id="P73" value="MTIOC4B"/>
         <Setting id="P32" value="MTCLKB"/>
-        <Setting id="P76" value="MTIOC4D"/>
+        <Setting id="P76" value="P76"/>
         <Setting id="P31" value="MTIOC0A"/>
-        <Setting id="P75" value="MTIOC4C"/>
+        <Setting id="P75" value="P75"/>
         <Setting id="P33" value="MTCLKA"/>
         <Setting id="P36" value="EXTAL"/>
         <Setting id="P37" value="XTAL"/>
@@ -164,7 +164,7 @@
             <Setting id="CycAbValue" value="65535"/>
             <Setting id="AdSrc0" value="NoSrc"/>
             <Setting id="ClkEdg" value="Rise"/>
-            <Setting id="EnW4D" value="Enable"/>
+            <Setting id="EnW4D" value="Disable"/>
             <Setting id="IntSkpM" value="Fun1"/>
             <Setting id="AD4ski" value="Disable"/>
             <Setting id="EnW4B" value="Enable"/>
@@ -174,7 +174,7 @@
             <Setting id="ADtriA" value="CTu"/>
             <Setting id="Synch" value="Enable"/>
             <Setting id="MultiIntTciv4Enable" value="Check"/>
-            <Setting id="En4CN" value="Enable"/>
+            <Setting id="En4CN" value="Disable"/>
             <Setting id="CycAValue" value="65535"/>
             <Setting id="Tgib" value="Disable"/>
             <Setting id="Tgia" value="Disable"/>
@@ -185,7 +185,7 @@
             <Setting id="DtrfTm" value="NoLNK"/>
             <Setting id="ClrSrc" value="sync"/>
             <Setting id="CycBbValue" value="65535"/>
-            <Setting id="EnU3D" value="Enable"/>
+            <Setting id="EnU3D" value="Disable"/>
             <Setting id="4AP" value="4APH"/>
             <Setting id="AD4N" value="Disable"/>
             <Setting id="AD3ski" value="Disable"/>
@@ -1869,58 +1869,58 @@
             <Segment id="PORT7_Chan">
                 <Setting id="HighdriveSelectAll" value="HighdriveNormalAll"/>
                 <Setting id="Output1All" value="Output1Alldisable"/>
-                <Setting id="UseStatusAll" value="UnuseAll"/>
+                <Setting id="UseStatusAll" value="UnuseAlldisbale"/>
                 <Setting id="ApplyAll" value="ApplyallUnuse"/>
                 <Setting id="PullupAll" value="PullupAlldisable"/>
                 <Setting id="OpendrainAll" value="OpendrainAlldisable"/>
                 <Segment id="PORTx4_Item">
-                    <Setting id="UseStatus" value="Unuse"/>
+                    <Setting id="UseStatus" value="Out"/>
                     <Setting id="HighdriveSelect" value="HighdriveNormal"/>
-                    <Setting id="Pullup" value="Pullupdisable"/>
-                    <Setting id="Output1" value="Output1disable"/>
-                    <Setting id="Opendrain" value="Opendraindisable"/>
+                    <Setting id="Pullup" value="PullupUnuse"/>
+                    <Setting id="Output1" value="Output1Unuse"/>
+                    <Setting id="Opendrain" value="CMOS"/>
                 </Segment>
                 <Segment id="PORTx3_Item">
                     <Setting id="UseStatus" value="Unuse"/>
                     <Setting id="HighdriveSelect" value="HighdriveNormal"/>
-                    <Setting id="Pullup" value="Pullupdisable"/>
-                    <Setting id="Output1" value="Output1disable"/>
-                    <Setting id="Opendrain" value="Opendraindisable"/>
+                    <Setting id="Pullup" value="PullupUnuse"/>
+                    <Setting id="Output1" value="Output1Unuse"/>
+                    <Setting id="Opendrain" value="CMOS"/>
                 </Segment>
                 <Segment id="PORTx0_Item">
                     <Setting id="UseStatus" value="Unuse"/>
                     <Setting id="HighdriveSelect" value="HighdriveNormal"/>
-                    <Setting id="Pullup" value="Pullupdisable"/>
-                    <Setting id="Output1" value="Output1disable"/>
-                    <Setting id="Opendrain" value="Opendraindisable"/>
+                    <Setting id="Pullup" value="PullupUnuse"/>
+                    <Setting id="Output1" value="Output1Unuse"/>
+                    <Setting id="Opendrain" value="CMOS"/>
                 </Segment>
                 <Segment id="PORTx2_Item">
                     <Setting id="UseStatus" value="Unuse"/>
                     <Setting id="HighdriveSelect" value="HighdriveNormal"/>
-                    <Setting id="Pullup" value="Pullupdisable"/>
-                    <Setting id="Output1" value="Output1disable"/>
-                    <Setting id="Opendrain" value="Opendraindisable"/>
+                    <Setting id="Pullup" value="PullupUnuse"/>
+                    <Setting id="Output1" value="Output1Unuse"/>
+                    <Setting id="Opendrain" value="CMOS"/>
                 </Segment>
                 <Segment id="PORTx6_Item">
-                    <Setting id="UseStatus" value="Unuse"/>
+                    <Setting id="UseStatus" value="Out"/>
                     <Setting id="HighdriveSelect" value="HighdriveNormal"/>
-                    <Setting id="Pullup" value="Pullupdisable"/>
-                    <Setting id="Output1" value="Output1disable"/>
-                    <Setting id="Opendrain" value="Opendraindisable"/>
+                    <Setting id="Pullup" value="PullupUnuse"/>
+                    <Setting id="Output1" value="Output1Unuse"/>
+                    <Setting id="Opendrain" value="CMOS"/>
                 </Segment>
                 <Segment id="PORTx1_Item">
                     <Setting id="UseStatus" value="Unuse"/>
                     <Setting id="HighdriveSelect" value="HighdriveNormal"/>
-                    <Setting id="Pullup" value="Pullupdisable"/>
-                    <Setting id="Output1" value="Output1disable"/>
-                    <Setting id="Opendrain" value="Opendraindisable"/>
+                    <Setting id="Pullup" value="PullupUnuse"/>
+                    <Setting id="Output1" value="Output1Unuse"/>
+                    <Setting id="Opendrain" value="CMOS"/>
                 </Segment>
                 <Segment id="PORTx5_Item">
-                    <Setting id="UseStatus" value="Unuse"/>
+                    <Setting id="UseStatus" value="Out"/>
                     <Setting id="HighdriveSelect" value="HighdriveNormal"/>
-                    <Setting id="Pullup" value="Pullupdisable"/>
-                    <Setting id="Output1" value="Output1disable"/>
-                    <Setting id="Opendrain" value="Opendraindisable"/>
+                    <Setting id="Pullup" value="PullupUnuse"/>
+                    <Setting id="Output1" value="Output1Unuse"/>
+                    <Setting id="Opendrain" value="CMOS"/>
                 </Segment>
             </Segment>
             <Segment id="PORT2_Chan">
@@ -2047,7 +2047,7 @@
                 <Setting id="PortnEnable" value="Disable"/>
             </Segment>
             <Segment id="PORT7_Check">
-                <Setting id="PortnEnable" value="Disable"/>
+                <Setting id="PortnEnable" value="Enable"/>
             </Segment>
             <Segment id="PORT2_Check">
                 <Setting id="PortnEnable" value="Enable"/>

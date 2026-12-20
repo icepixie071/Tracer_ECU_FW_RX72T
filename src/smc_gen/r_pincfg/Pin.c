@@ -220,10 +220,6 @@ void R_Pins_Create(void)
     MPC.P71PFS.BYTE = 0x01U;
     PORT7.PMR.BYTE |= 0x02U;
 
-    /* Set MTIOC3D pin */
-    MPC.P74PFS.BYTE = 0x01U;
-    PORT7.PMR.BYTE |= 0x10U;
-
     /* Set MTIOC4A pin */
     MPC.P72PFS.BYTE = 0x01U;
     PORT7.PMR.BYTE |= 0x04U;
@@ -231,14 +227,6 @@ void R_Pins_Create(void)
     /* Set MTIOC4B pin */
     MPC.P73PFS.BYTE = 0x01U;
     PORT7.PMR.BYTE |= 0x08U;
-
-    /* Set MTIOC4C pin */
-    MPC.P75PFS.BYTE = 0x01U;
-    PORT7.PMR.BYTE |= 0x20U;
-
-    /* Set MTIOC4D pin */
-    MPC.P76PFS.BYTE = 0x01U;
-    PORT7.PMR.BYTE |= 0x40U;
 
     /* Set MTIOC6B pin */
     MPC.P95PFS.BYTE = 0x01U;
